@@ -13,6 +13,11 @@ const en = {
   home: {
     title: "Get your hours back.",
     titleSecond: "Simple AI automation, built for you.",
+    // Headline A/B test (PostHog flag "hero-headline"). "control" uses title/titleSecond above.
+    headlineVariants: {
+      "plain-ai": { title: "AI for your business, without the learning curve.", second: "I find the busywork and make it run itself." },
+      "boring-parts": { title: "Stop doing the boring parts.", second: "I'll automate them for you, for a fixed price." },
+    } as Record<string, { title: string; second: string }>,
     subtitle:
       "Tell me what eats your week. I'll show you what can run itself, then build it for a fixed price. No jargon, no learning curve.",
     primaryCta: "Get your free AI audit",
