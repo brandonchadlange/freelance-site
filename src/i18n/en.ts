@@ -1,0 +1,209 @@
+const en = {
+  meta: {
+    title: "Brandon Lange · Simple AI automation, built for you",
+    description:
+      "Get your hours back. I find the repetitive work eating your week and get AI to do it, for small businesses and individuals. Start with a free AI & Automation Audit.",
+  },
+  nav: {
+    services: "Services",
+    about: "About",
+    audit: "Free audit",
+    book: "Book a call",
+  },
+  home: {
+    eyebrow: "AI & automation for small businesses and busy people",
+    title: "Get your hours back.",
+    titleAccent: "Simple AI automation, built for you.",
+    subtitle:
+      "Tell me what eats your week. I'll show you what can run itself, then build it for a fixed price. No jargon, no learning curve.",
+    primaryCta: "Get your free AI audit",
+    secondaryCta: "Book a free 20-min call",
+    trust: [
+      "Fixed prices, no surprises",
+      "Plain English, no jargon",
+      "For businesses and individuals",
+    ],
+    problemsTitle: "Sound familiar?",
+    problems: [
+      "Copying the same details between email, spreadsheets and tools",
+      "Answering the same customer questions over and over",
+      "Chasing invoices, follow-ups and reminders by hand",
+      "Knowing AI could help, but not knowing where to start",
+    ],
+    howTitle: "How it works",
+    steps: [
+      {
+        title: "Tell me what eats your time",
+        body: "Take the free 2-minute audit. You get concrete automation ideas instantly.",
+      },
+      {
+        title: "We talk for 20 minutes",
+        body: "A free call where I show you exactly how I'd build it and what it costs.",
+      },
+      {
+        title: "I build it, you get your hours back",
+        body: "Fixed price, clear timeline, and a simple handover so you're never stuck.",
+      },
+    ],
+    examplesTitle: "What this looks like in practice",
+    examplesNote:
+      "Example walkthroughs showing the kind of work I do. They are illustrations, not client stories.",
+    examples: [
+      {
+        tag: "Ecommerce",
+        title: "Customer questions that answer themselves",
+        before:
+          "The owner spends an hour a day answering where-is-my-order, returns and sizing questions.",
+        after:
+          "AI answers the top 20 questions using the shop's own policies and order data. Everything else goes to the owner, with one daily summary.",
+        tools: ["Shopify", "Help desk", "Claude"],
+        saved: "~6 hrs/week",
+      },
+      {
+        tag: "Retail",
+        title: "Stock that reorders itself",
+        before:
+          "Stock counts are reconciled by hand between the till and the web shop, and reorders happen when someone notices.",
+        after:
+          "Sales and stock sync automatically, low-stock alerts trigger draft supplier orders, and a weekly AI summary shows what's selling.",
+        tools: ["POS", "Google Sheets", "Make / n8n"],
+        saved: "~4 hrs/week",
+      },
+      {
+        tag: "Logistics",
+        title: "Orders from email to jobs, automatically",
+        before:
+          "Orders and delivery notes arrive by email and are retyped into a spreadsheet, then customers call to ask for updates.",
+        after:
+          "AI reads incoming emails and PDFs, creates the job, and customers get automatic status updates.",
+        tools: ["Email", "Claude", "TMS / Sheets"],
+        saved: "~8 hrs/week",
+      },
+    ],
+    personalTitle: "Not a business? I help individuals too.",
+    personalBody:
+      "Automate your home, your finances, your inbox or your personal admin. From budgets that update themselves to an AI assistant that actually knows your routines.",
+    personalCta: "Get ideas for your life",
+    finalTitle: "Find out what you could automate, in 2 minutes.",
+    finalBody: "Free, instant, and no sales pitch until you ask for one.",
+  },
+  services: {
+    title: "Simple packages, fixed prices",
+    subtitle:
+      "Every project starts with a free 20-minute call, so you know exactly what you're getting before you pay anything.",
+    from: "from",
+    perMonth: "/month",
+    packages: [
+      {
+        name: "Quick Win",
+        price: 750,
+        monthly: false,
+        audience: "For businesses",
+        description: "One workflow automated end to end.",
+        features: [
+          "e.g. inquiry → CRM → follow-up email",
+          "Built and tested on your tools",
+          "Short video handover",
+          "Delivered in 5 working days",
+        ],
+        highlight: true,
+      },
+      {
+        name: "AI Setup",
+        price: 1950,
+        monthly: false,
+        audience: "For businesses",
+        description: "Get your team working with AI properly.",
+        features: [
+          "Up to three automations",
+          "An AI assistant set up for your team",
+          "2-hour hands-on training session",
+          "Delivered in 2 to 3 weeks",
+        ],
+        highlight: false,
+      },
+      {
+        name: "Personal Automation Session",
+        price: 150,
+        monthly: false,
+        audience: "For individuals",
+        description: "Automate your home, money or inbox.",
+        features: [
+          "90-minute call, together on screen",
+          "One or two automations set up live",
+          "You keep everything we build",
+          "Follow-up notes by email",
+        ],
+        highlight: false,
+      },
+      {
+        name: "Keep It Running",
+        price: 350,
+        monthly: true,
+        audience: "Ongoing",
+        description: "Peace of mind after launch.",
+        features: [
+          "Monitoring and fixes",
+          "One small new automation or improvement each month",
+          "Priority email support",
+          "Cancel any time",
+        ],
+        highlight: false,
+      },
+    ],
+    cta: "Book a free call",
+    notSure: "Not sure which fits?",
+    notSureCta: "Take the free audit first",
+  },
+  about: {
+    title: "Hi, I'm Brandon.",
+    body: [
+      "I help small businesses and busy people get their time back by handing the repetitive work to AI and automation.",
+      "Most people know AI could help them, but the tools are confusing and the advice is full of jargon. My job is to cut through that: find the tasks that eat your week, build something that handles them, and explain it in plain English.",
+      "I work across industries, with a soft spot for ecommerce, retail and logistics, and I pick up how a business works quickly. Every project has a fixed price, so you know what you're paying before we start.",
+    ],
+    cta: "Start with the free audit",
+  },
+  audit: {
+    title: "Free AI & Automation Audit",
+    subtitle:
+      "Answer three quick questions and get concrete ideas for what you could automate, instantly.",
+    audienceLabel: "Who is this for?",
+    audienceBusiness: "My business",
+    audiencePersonal: "Me personally",
+    aboutLabelBusiness: "What does your business do?",
+    aboutPlaceholderBusiness: "e.g. We run an online shop selling handmade candles, team of 3",
+    aboutLabelPersonal: "Tell me a little about your situation",
+    aboutPlaceholderPersonal: "e.g. Freelance designer, two kids, always behind on admin",
+    taskLabel: "What task eats the most of your time?",
+    taskPlaceholder:
+      "e.g. Answering the same customer emails, copying orders into a spreadsheet, tracking our household budget…",
+    hoursLabel: "Roughly how many hours a week does it take?",
+    submit: "Show me what I can automate",
+    loading: "Looking at your situation…",
+    error: "Something went wrong. Please try again in a moment.",
+    resultTitle: "Here's what you could automate",
+    hoursSaved: "Est. time saved",
+    tools: "Tools",
+    lockedTitle: "Get the full plan",
+    lockedBody:
+      "Enter your email and I'll unlock the step-by-step details for every idea and send you a copy.",
+    nameLabel: "First name",
+    emailLabel: "Email",
+    unlock: "Unlock the full plan",
+    unlocking: "Sending…",
+    privacy: "No spam. I'll only email you about your plan.",
+    bookTitle: "Want this built for you?",
+    bookBody:
+      "Book a free 20-minute call. I'll show you exactly how I'd build it and what it would cost.",
+    bookCta: "Book a free call",
+    startOver: "Try another task",
+  },
+  footer: {
+    tagline: "Simple AI automation, built for you.",
+    rights: "All rights reserved.",
+  },
+};
+
+export type Dictionary = typeof en;
+export default en;
