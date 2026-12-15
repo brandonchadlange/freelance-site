@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/ingest/static/:path*", destination: `${posthogAssets}/static/:path*` },
+      { source: "/ingest/array/:path*", destination: `${posthogAssets}/array/:path*` },
       { source: "/ingest/:path*", destination: `${posthogHost}/:path*` },
     ];
   },
