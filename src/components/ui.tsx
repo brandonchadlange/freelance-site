@@ -1,8 +1,14 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { TrackedLink } from "./tracked-link";
+import type { AnalyticsEvent } from "@/lib/analytics";
 
 type Variant = "primary" | "secondary" | "signal" | "ghost-light";
-type ButtonProps = ComponentProps<typeof Link> & { variant?: Variant };
+type ButtonProps = ComponentProps<typeof Link> & {
+  variant?: Variant;
+  /** Records a click event in analytics, e.g. { event: "booking_clicked", location: "hero" }. */
+  track?: { event: AnalyticsEvent; location: string };
+};
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-white hover:bg-graphite",
@@ -11,13 +17,10 @@ const variants: Record<Variant, string> = {
   "ghost-light": "text-white ring-1 ring-white/30 hover:bg-white/10",
 };
 
-export function ButtonLink({ variant = "primary", className = "", ...props }: ButtonProps) {
-  return (
-    <Link
-      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${variants[variant]} ${className}`}
-      {...props}
-    />
-  );
+export function ButtonLink({ variant = "primary", className = "", track, ...props }: ButtonProps) {
+  const classes = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${variants[variant]} ${className}`;
+  if (track) return <TrackedLink className={classes} event={track.event} location={track.location} {...props} />;
+  return <Link className={classes} {...props} />;
 }
 
 /** Full-width colour band with a centred content column. */

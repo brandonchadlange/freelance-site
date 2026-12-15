@@ -49,7 +49,12 @@ export default async function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <ButtonLink href={site.bookingUrl} variant={dark ? "signal" : "primary"} className="mt-9 self-start">
+                <ButtonLink
+                  href={site.bookingUrl}
+                  variant={dark ? "signal" : "primary"}
+                  className="mt-9 self-start"
+                  track={{ event: "booking_clicked", location: `services:${p.name}` }}
+                >
                   {s.cta} <Arrow />
                 </ButtonLink>
               </article>
@@ -60,7 +65,7 @@ export default async function ServicesPage() {
 
       <Band tone="ink" inner="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <H2>{s.notSure}</H2>
-        <ButtonLink href={localePath(locale, "/audit")} variant="signal">
+        <ButtonLink href={localePath(locale, "/audit")} variant="signal" track={{ event: "cta_clicked", location: "services" }}>
           {s.notSureCta} <Arrow />
         </ButtonLink>
       </Band>

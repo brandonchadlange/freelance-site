@@ -25,4 +25,30 @@ npm run dev
 2. Add a Postgres database from the Vercel Marketplace (Neon) and run `db/schema.sql` against it.
 3. Create a Resend account, verify your domain, and set the email variables.
 4. Create a free Cal.com account with a 20-minute event and set `NEXT_PUBLIC_BOOKING_URL`.
-5. Set the rest of the variables from `.env.example` and deploy.
+5. Create a PostHog project (EU cloud), turn on **cookieless server hash mode** in its settings, and set
+   `NEXT_PUBLIC_POSTHOG_KEY`.
+6. Set the rest of the variables from `.env.example` and deploy.
+
+## Analytics
+
+PostHog runs in cookieless mode (no cookies or local storage, so no consent banner) and is proxied through
+`/ingest` so ad blockers don't drop events. Tracked events (`src/lib/analytics.ts`):
+
+| Event | When |
+| --- | --- |
+| `$pageview` | Every page view |
+| `cta_clicked` | A "free audit" button is clicked (`location` says which) |
+| `audit_started` | The visitor starts typing in the audit form |
+| `audit_submitted` | The audit form is sent |
+| `audit_completed` / `audit_failed` | The AI result came back, or didn't |
+| `lead_submitted` | The visitor gave their email |
+| `booking_clicked` | A "book a call" button is clicked (`location` says which) |
+
+In PostHog, create a **funnel**: `$pageview` → `audit_started` → `audit_completed` → `lead_submitted` →
+`booking_clicked`.
+
+### Headline experiment
+
+The hero headline is an A/B test on the feature flag `hero-headline`. In PostHog, create an experiment with that
+flag key and the variants `control`, `plain-ai` and `boring-parts`, with `lead_submitted` as the goal. The variant
+copy lives in `home.headlineVariants` in `src/i18n/en.ts`; add a variant there and in PostHog to test new copy.

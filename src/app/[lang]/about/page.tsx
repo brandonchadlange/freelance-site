@@ -27,7 +27,7 @@ export default async function AboutPage() {
             {p}
           </p>
         ))}
-        <ButtonLink href={localePath(locale, "/audit")} className="mt-10">
+        <ButtonLink href={localePath(locale, "/audit")} className="mt-10" track={{ event: "cta_clicked", location: "about" }}>
           {a.cta} <Arrow />
         </ButtonLink>
       </div>
