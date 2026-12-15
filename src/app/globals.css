@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-alu: #e9eaec;
+  --color-alu-dark: #d6d8dc;
+  --color-ink: #0b0c0e;
+  --color-graphite: #1a1c20;
+  --color-muted: #5d626b;
+  --color-line: #cfd2d7;
+  --color-signal: #ff4f00;
+  --color-signal-dark: #d94300;
+  --color-ok: #1f9d55;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--color-alu);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+/* A soft machined-metal surface used on panels. */
+.panel {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f4f6 100%);
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 -1px 0 #c9ccd1 inset,
+    0 30px 60px -30px rgb(11 12 14 / 0.35),
+    0 2px 6px rgb(11 12 14 / 0.08);
+}
+
+.panel-dark {
+  background: linear-gradient(180deg, #23262b 0%, #141518 100%);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+/* Fine tick marks for instrument scales. */
+.ticks {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 1px,
+    transparent 1px 10%
+  );
+}
+
+@keyframes travel {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+.travel {
+  animation: travel 2.4s linear infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.35; }
+}
+.blink {
+  animation: blink 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel, .blink { animation: none; }
+}
