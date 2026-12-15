@@ -4,6 +4,8 @@ import { saveLead } from "@/lib/db";
 import { notifyNewLead, sendPlanToVisitor } from "@/lib/email";
 import { verify } from "@/lib/signing";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { after } from "next/server";
+import { flushLogs, logEvent } from "@/lib/posthog-logger";
 
 const leadSchema = z.object({
   name: z.string().trim().max(100).default(""),
@@ -35,6 +37,12 @@ export async function POST(req: Request) {
     notifyNewLead({ name, email }, audit.input, audit.result),
   ]);
   results.forEach((r) => r.status === "rejected" && console.error("lead step failed", r.reason));
+  const failedSteps = results.filter((r) => r.status === "rejected").length;
+  logEvent(failedSteps ? "warn" : "info", "lead processed", {
+    steps_total: results.length,
+    steps_failed: failedSteps,
+  });
+  after(flushLogs);
 
   return Response.json({ ok: true });
 }

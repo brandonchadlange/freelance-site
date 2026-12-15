@@ -1,14 +1,22 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { Anthropic as PostHogAnthropic } from "@posthog/ai/anthropic";
 import { getVercelOidcToken } from "@vercel/oidc";
+import type { PostHog } from "posthog-node";
+import { getPostHogServer } from "./posthog-server";
 import { auditResultSchema, type AuditInput, type AuditResult } from "./audit-schema";
 
 // Claude is called through Vercel AI Gateway. On Vercel, the project's OIDC token authenticates
 // automatically; locally, set AI_GATEWAY_API_KEY (or run `vercel env pull` to get an OIDC token).
-async function gatewayClient() {
+
+// No conversations in this app: the process run is the session, and each audit is one trace.
+const aiSessionId = crypto.randomUUID();
+
+async function gatewayClient(posthog: PostHog | null) {
   const apiKey = process.env.AI_GATEWAY_API_KEY || (await getVercelOidcToken());
-  return new Anthropic({ apiKey, baseURL: process.env.AI_GATEWAY_BASE_URL ?? "https://ai-gateway.vercel.sh" });
+  const baseURL = process.env.AI_GATEWAY_BASE_URL ?? "https://ai-gateway.vercel.sh";
+  return posthog ? new PostHogAnthropic({ apiKey, baseURL, posthog }) : new Anthropic({ apiKey, baseURL });
 }
 
 const systemPrompt = (audience: string) => `You write instant "AI & Automation Audits" for the website of Brandon Lange, a freelancer who builds AI and automation for small businesses and individuals.
@@ -36,18 +44,31 @@ export async function generateAudit(input: AuditInput): Promise<AuditResult> {
     `Hours per week on it: ${input.hoursPerWeek}`,
   ].join("\n");
 
-  const client = await gatewayClient();
-  // AI Gateway handles provider failover (Anthropic, Bedrock, Vertex), so no extra fallback config is needed.
-  const response = await client.messages.parse({
-    model: process.env.AUDIT_MODEL ?? "anthropic/claude-opus-5-5",
-    max_tokens: 8000,
-    output_config: { effort: "low", format: zodOutputFormat(auditResultSchema) },
-    system: systemPrompt(who),
-    messages: [{ role: "user", content: userContent }],
-  });
+  const posthog = getPostHogServer();
+  const client = await gatewayClient(posthog);
+  // PostHog tracking params, read by the PostHog wrapper client and stripped before the request is sent.
+  // No user id in this app, so the generation stays anonymous.
+  const tracking = {
+    posthogTraceId: crypto.randomUUID(),
+    posthogProperties: { $ai_session_id: aiSessionId },
+  };
+  try {
+    // AI Gateway handles provider failover (Anthropic, Bedrock, Vertex), so no extra fallback config is needed.
+    const response = await client.messages.parse({
+      model: process.env.AUDIT_MODEL ?? "anthropic/claude-opus-5-5",
+      max_tokens: 8000,
+      output_config: { effort: "low", format: zodOutputFormat(auditResultSchema) },
+      system: systemPrompt(who),
+      messages: [{ role: "user", content: userContent }],
+      ...tracking,
+    });
 
-  if (response.stop_reason === "refusal" || !response.parsed_output) {
-    throw new Error(`Audit generation failed (stop_reason: ${response.stop_reason})`);
+    if (response.stop_reason === "refusal" || !response.parsed_output) {
+      throw new Error(`Audit generation failed (stop_reason: ${response.stop_reason})`);
+    }
+    return response.parsed_output;
+  } finally {
+    // Serverless handlers are torn down after responding; flush quietly so PostHog being down never fails the audit.
+    await posthog?.flush().catch(() => {});
   }
-  return response.parsed_output;
 }
