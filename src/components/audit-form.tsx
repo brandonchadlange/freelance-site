@@ -15,7 +15,7 @@ type AuditResponse = {
 const HOUR_OPTIONS = [1, 2, 3, 5, 8, 10, 15, 20];
 
 const field =
-  "w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "w-full rounded-2xl border border-ink/15 bg-white px-4 py-3.5 text-base outline-none placeholder:text-ink/35 focus:border-ink focus:ring-4 focus:ring-signal/20";
 
 export function AuditForm({
   t,
@@ -90,17 +90,17 @@ export function AuditForm({
     const unlocked = leadStatus === "done";
     return (
       <div aria-live="polite">
-        <h2 className="text-2xl font-bold">{t.resultTitle}</h2>
+        <h2 className="text-3xl font-medium tracking-tight">{t.resultTitle}</h2>
         <p className="mt-2 text-lg text-muted">{audit.result.headline}</p>
 
         <ol className="mt-6 space-y-4">
           {audit.result.ideas.map((idea, i) => {
             const open = i === 0 || unlocked;
             return (
-              <li key={idea.title} className="rounded-2xl border border-line bg-white p-6">
+              <li key={idea.title} className="rounded-2xl bg-white p-5 ring-1 ring-ink/10 sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="text-lg font-semibold">{i + 1}. {idea.title}</h3>
-                  <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-dark">
+                  <h3 className="text-lg font-medium">{i + 1}. {idea.title}</h3>
+                  <span className="rounded-full bg-signal/10 px-2.5 py-1 text-xs font-medium text-signal-dark">
                     {t.hoursSaved}: ~{idea.hoursSavedPerWeek} h/wk
                   </span>
                 </div>
@@ -114,9 +114,9 @@ export function AuditForm({
                   </>
                 ) : (
                   <div aria-hidden className="mt-4 space-y-2 blur-sm select-none">
-                    <div className="h-3 w-5/6 rounded bg-line" />
-                    <div className="h-3 w-2/3 rounded bg-line" />
-                    <div className="h-3 w-3/4 rounded bg-line" />
+                    <div className="h-3 w-5/6 rounded bg-alu-dark" />
+                    <div className="h-3 w-2/3 rounded bg-alu-dark" />
+                    <div className="h-3 w-3/4 rounded bg-alu-dark" />
                   </div>
                 )}
               </li>
@@ -125,8 +125,8 @@ export function AuditForm({
         </ol>
 
         {!unlocked && (
-          <form onSubmit={onLead} className="mt-8 rounded-2xl border border-accent bg-accent-soft/50 p-6">
-            <h3 className="text-xl font-bold">{t.lockedTitle}</h3>
+          <form onSubmit={onLead} className="mt-6 rounded-2xl bg-alu p-5 sm:p-6">
+            <h3 className="text-xl font-medium tracking-tight">{t.lockedTitle}</h3>
             <p className="mt-1 text-muted">{t.lockedBody}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1.4fr]">
               <label className="block">
@@ -141,7 +141,7 @@ export function AuditForm({
             <button
               type="submit"
               disabled={leadStatus === "sending"}
-              className="mt-4 w-full rounded-full bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-dark disabled:opacity-60 sm:w-auto"
+              className="mt-4 min-h-12 w-full rounded-full bg-ink px-6 font-medium text-white hover:bg-graphite disabled:opacity-60 sm:w-auto"
             >
               {leadStatus === "sending" ? t.unlocking : t.unlock}
             </button>
@@ -150,11 +150,11 @@ export function AuditForm({
           </form>
         )}
 
-        <div className="mt-8 rounded-2xl bg-ink p-6 text-white">
-          <h3 className="text-xl font-bold">{t.bookTitle}</h3>
+        <div className="panel-dark mt-6 rounded-2xl p-6 text-white">
+          <h3 className="text-xl font-medium tracking-tight">{t.bookTitle}</h3>
           <p className="mt-1 text-white/70">{audit.result.firstStep}</p>
           <p className="mt-1 text-white/70">{t.bookBody}</p>
-          <a href={bookingUrl} className="mt-4 inline-flex rounded-full bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-dark">
+          <a href={bookingUrl} className="mt-5 inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-medium text-ink hover:bg-[#ff6a26]">
             {t.bookCta}
           </a>
         </div>
@@ -162,7 +162,7 @@ export function AuditForm({
         <button
           type="button"
           onClick={() => { setAudit(null); setLeadStatus("idle"); }}
-          className="mt-6 text-sm font-medium text-accent underline underline-offset-4"
+          className="mt-6 text-sm font-medium text-ink underline underline-offset-4"
         >
           {t.startOver}
         </button>
@@ -174,7 +174,7 @@ export function AuditForm({
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       <fieldset>
-        <legend className="mb-2 font-semibold">{t.audienceLabel}</legend>
+        <legend className="mb-2 font-medium">{t.audienceLabel}</legend>
         <div className="grid grid-cols-2 gap-3">
           {(["business", "personal"] as const).map((a) => (
             <button
@@ -182,7 +182,7 @@ export function AuditForm({
               type="button"
               onClick={() => setAudience(a)}
               aria-pressed={audience === a}
-              className={`rounded-xl border px-4 py-3 font-medium ${audience === a ? "border-accent bg-accent-soft text-accent-dark" : "border-line bg-white"}`}
+              className={`min-h-12 rounded-2xl border px-4 py-3 font-medium transition-colors ${audience === a ? "border-ink bg-ink text-white" : "border-ink/15 bg-white hover:border-ink/40"}`}
             >
               {a === "business" ? t.audienceBusiness : t.audiencePersonal}
             </button>
@@ -191,7 +191,7 @@ export function AuditForm({
       </fieldset>
 
       <label className="block">
-        <span className="mb-2 block font-semibold">{personal ? t.aboutLabelPersonal : t.aboutLabelBusiness}</span>
+        <span className="mb-2 block font-medium">{personal ? t.aboutLabelPersonal : t.aboutLabelBusiness}</span>
         <input
           name="about"
           required
@@ -203,12 +203,12 @@ export function AuditForm({
       </label>
 
       <label className="block">
-        <span className="mb-2 block font-semibold">{t.taskLabel}</span>
+        <span className="mb-2 block font-medium">{t.taskLabel}</span>
         <textarea name="task" required minLength={5} maxLength={1500} rows={4} placeholder={t.taskPlaceholder} className={field} />
       </label>
 
       <label className="block">
-        <span className="mb-2 block font-semibold">{t.hoursLabel}</span>
+        <span className="mb-2 block font-medium">{t.hoursLabel}</span>
         <select name="hours" defaultValue="5" className={field}>
           {HOUR_OPTIONS.map((h) => <option key={h} value={h}>{h === 20 ? "20+" : h}</option>)}
         </select>
@@ -220,7 +220,7 @@ export function AuditForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-full bg-accent px-6 py-4 text-lg font-semibold text-white hover:bg-accent-dark disabled:opacity-60"
+        className="min-h-14 w-full rounded-full bg-ink px-6 text-lg font-medium text-white hover:bg-graphite disabled:opacity-60"
       >
         {status === "loading" ? t.loading : t.submit}
       </button>

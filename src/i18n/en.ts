@@ -11,9 +11,8 @@ const en = {
     book: "Book a call",
   },
   home: {
-    eyebrow: "AI & automation for small businesses and busy people",
     title: "Get your hours back.",
-    titleAccent: "Simple AI automation, built for you.",
+    titleSecond: "Simple AI automation, built for you.",
     subtitle:
       "Tell me what eats your week. I'll show you what can run itself, then build it for a fixed price. No jargon, no learning curve.",
     primaryCta: "Get your free AI audit",
@@ -23,29 +22,48 @@ const en = {
       "Plain English, no jargon",
       "For businesses and individuals",
     ],
+    panel: {
+      label: "This week, on autopilot",
+      readout: "hours saved",
+      scaleStart: "0 h",
+      scaleEnd: "10 h",
+      flows: [
+        { trigger: "New order email", action: "AI files it in your sheet", result: "Customer updated", count: "42 runs" },
+        { trigger: "Same question again", action: "AI drafts the answer", result: "Sent for approval", count: "31 runs" },
+        { trigger: "Invoice overdue", action: "Friendly reminder", result: "Paid", count: "6 runs" },
+      ],
+      footnote: "Illustration of a typical small-business setup",
+    },
     problemsTitle: "Sound familiar?",
+    problemsSub: "These are the hours I take off your plate.",
     problems: [
-      "Copying the same details between email, spreadsheets and tools",
-      "Answering the same customer questions over and over",
-      "Chasing invoices, follow-ups and reminders by hand",
-      "Knowing AI could help, but not knowing where to start",
+      { pain: "Copying the same details between email, spreadsheets and tools", fix: "Data moves itself" },
+      { pain: "Answering the same customer questions over and over", fix: "AI drafts the replies" },
+      { pain: "Chasing invoices, follow-ups and reminders by hand", fix: "Reminders send themselves" },
+      { pain: "Knowing AI could help, but not knowing where to start", fix: "A clear plan in 2 minutes" },
     ],
-    howTitle: "How it works",
+    howTitle: "From first click to running in about a week",
     steps: [
       {
+        when: "Today",
         title: "Tell me what eats your time",
         body: "Take the free 2-minute audit. You get concrete automation ideas instantly.",
       },
       {
+        when: "This week",
         title: "We talk for 20 minutes",
         body: "A free call where I show you exactly how I'd build it and what it costs.",
       },
       {
+        when: "About a week later",
         title: "I build it, you get your hours back",
         body: "Fixed price, clear timeline, and a simple handover so you're never stuck.",
       },
     ],
     examplesTitle: "What this looks like in practice",
+    savedUnit: "hours a week back",
+    before: "Before",
+    after: "After",
     examplesNote:
       "Example walkthroughs showing the kind of work I do. They are illustrations, not client stories.",
     examples: [
@@ -57,7 +75,7 @@ const en = {
         after:
           "AI answers the top 20 questions using the shop's own policies and order data. Everything else goes to the owner, with one daily summary.",
         tools: ["Shopify", "Help desk", "Claude"],
-        saved: "~6 hrs/week",
+        saved: 6,
       },
       {
         tag: "Retail",
@@ -67,7 +85,7 @@ const en = {
         after:
           "Sales and stock sync automatically, low-stock alerts trigger draft supplier orders, and a weekly AI summary shows what's selling.",
         tools: ["POS", "Google Sheets", "Make / n8n"],
-        saved: "~4 hrs/week",
+        saved: 4,
       },
       {
         tag: "Logistics",
@@ -77,10 +95,11 @@ const en = {
         after:
           "AI reads incoming emails and PDFs, creates the job, and customers get automatic status updates.",
         tools: ["Email", "Claude", "TMS / Sheets"],
-        saved: "~8 hrs/week",
+        saved: 8,
       },
     ],
     personalTitle: "Not a business? I help individuals too.",
+    personalItems: ["Budgets that update themselves", "An inbox that sorts itself", "Bills and renewals tracked", "A smart home that follows your routine"],
     personalBody:
       "Automate your home, your finances, your inbox or your personal admin. From budgets that update themselves to an AI assistant that actually knows your routines.",
     personalCta: "Get ideas for your life",
@@ -168,6 +187,12 @@ const en = {
     title: "Free AI & Automation Audit",
     subtitle:
       "Answer three quick questions and get concrete ideas for what you could automate, instantly.",
+    promise: [
+      "3 concrete ideas, tailored to you",
+      "Estimated hours saved for each",
+      "The tools it would use, in plain English",
+      "Takes about 2 minutes, no sign-up",
+    ],
     audienceLabel: "Who is this for?",
     audienceBusiness: "My business",
     audiencePersonal: "Me personally",

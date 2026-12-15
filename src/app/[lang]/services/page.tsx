@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { ButtonLink, Section } from "@/components/ui";
+import { Arrow, Band, ButtonLink, H2 } from "@/components/ui";
 import { localePath } from "@/lib/paths";
 import { site } from "@/lib/site";
 
@@ -15,42 +15,55 @@ export default async function ServicesPage() {
   const price = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
   return (
-    <Section className="py-16">
-      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{s.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">{s.subtitle}</p>
+    <>
+      <Band tone="alu" className="!pb-12">
+        <h1 className="max-w-3xl text-[44px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-7xl">{s.title}</h1>
+        <p className="mt-6 max-w-2xl text-lg text-ink/75">{s.subtitle}</p>
+      </Band>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        {s.packages.map((p) => (
-          <article
-            key={p.name}
-            className={`flex flex-col rounded-2xl border bg-white p-7 ${p.highlight ? "border-accent ring-2 ring-accent/20" : "border-line"}`}
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">{p.audience}</p>
-            <h2 className="mt-2 text-2xl font-bold">{p.name}</h2>
-            <p className="mt-1 text-muted">{p.description}</p>
-            <p className="mt-5">
-              <span className="text-sm text-muted">{s.from} </span>
-              <span className="text-3xl font-bold">{price.format(p.price)}</span>
-              {p.monthly && <span className="text-muted">{s.perMonth}</span>}
-            </p>
-            <ul className="mt-5 space-y-2">
-              {p.features.map((f) => (
-                <li key={f} className="flex gap-2"><span aria-hidden className="text-accent">✓</span>{f}</li>
-              ))}
-            </ul>
-            <ButtonLink href={site.bookingUrl} variant={p.highlight ? "primary" : "secondary"} className="mt-7 self-start">
-              {s.cta}
-            </ButtonLink>
-          </article>
-        ))}
-      </div>
+      <Band tone="alu" className="!pt-0">
+        <div className="grid gap-5 md:grid-cols-2">
+          {s.packages.map((p) => {
+            const dark = p.highlight;
+            return (
+              <article
+                key={p.name}
+                className={`flex flex-col rounded-[28px] p-7 sm:p-9 ${dark ? "panel-dark text-white" : "panel"}`}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <p className={`text-sm font-medium ${dark ? "text-white/60" : "text-muted"}`}>{p.audience}</p>
+                  {dark && <span className="h-2.5 w-2.5 rounded-full bg-signal" aria-hidden />}
+                </div>
+                <h2 className="mt-3 text-3xl font-medium tracking-tight">{p.name}</h2>
+                <p className={`mt-2 ${dark ? "text-white/70" : "text-ink/70"}`}>{p.description}</p>
+                <p className="mt-8 flex items-baseline gap-2">
+                  <span className={`text-sm ${dark ? "text-white/60" : "text-muted"}`}>{s.from}</span>
+                  <span className="text-5xl font-medium tracking-tight tabular-nums">{price.format(p.price)}</span>
+                  {p.monthly && <span className={dark ? "text-white/60" : "text-muted"}>{s.perMonth}</span>}
+                </p>
+                <ul className={`mt-8 space-y-3 border-t pt-6 ${dark ? "border-white/10" : "border-ink/10"}`}>
+                  {p.features.map((f) => (
+                    <li key={f} className="flex gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-signal" aria-hidden />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink href={site.bookingUrl} variant={dark ? "signal" : "primary"} className="mt-9 self-start">
+                  {s.cta} <Arrow />
+                </ButtonLink>
+              </article>
+            );
+          })}
+        </div>
+      </Band>
 
-      <p className="mt-10 text-lg">
-        {s.notSure}{" "}
-        <a href={localePath(locale, "/audit")} className="font-semibold text-accent underline underline-offset-4">
-          {s.notSureCta}
-        </a>
-      </p>
-    </Section>
+      <Band tone="ink" inner="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <H2>{s.notSure}</H2>
+        <ButtonLink href={localePath(locale, "/audit")} variant="signal">
+          {s.notSureCta} <Arrow />
+        </ButtonLink>
+      </Band>
+    </>
   );
 }

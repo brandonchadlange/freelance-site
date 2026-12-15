@@ -1,5 +1,6 @@
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { ButtonLink, Section } from "@/components/ui";
+import { Arrow, Band, ButtonLink, H2 } from "@/components/ui";
+import { AutomationPanel } from "@/components/automation-panel";
 import { localePath } from "@/lib/paths";
 import { site } from "@/lib/site";
 
@@ -10,84 +11,144 @@ export default async function HomePage() {
 
   return (
     <>
-      <Section className="pt-16 pb-20 sm:pt-24">
-        <p className="mb-5 inline-block rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent-dark">
-          {h.eyebrow}
-        </p>
-        <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
-          {h.title} <span className="text-accent">{h.titleAccent}</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{h.subtitle}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={audit}>{h.primaryCta}</ButtonLink>
-          <ButtonLink href={site.bookingUrl} variant="secondary">{h.secondaryCta}</ButtonLink>
+      {/* Hero */}
+      <Band tone="alu" className="!pt-10 sm:!pt-16" inner="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+        <div>
+          <h1 className="text-[44px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-7xl">{h.title}</h1>
+          <p className="mt-4 text-2xl font-medium leading-tight tracking-tight text-muted sm:text-3xl">
+            {h.titleSecond}
+          </p>
+          <p className="mt-6 max-w-xl text-lg text-ink/80">{h.subtitle}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={audit}>
+              {h.primaryCta} <Arrow />
+            </ButtonLink>
+            <ButtonLink href={site.bookingUrl} variant="secondary">
+              {h.secondaryCta}
+            </ButtonLink>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            {h.trust.map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-signal" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-          {h.trust.map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span aria-hidden className="text-accent">✓</span>
-              {t}
-            </li>
-          ))}
-        </ul>
-      </Section>
+        <AutomationPanel t={h.panel} />
+      </Band>
 
-      <Section className="py-12">
-        <h2 className="text-2xl font-bold sm:text-3xl">{h.problemsTitle}</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {h.problems.map((p) => (
-            <li key={p} className="rounded-2xl border border-line bg-white p-5 text-lg">{p}</li>
-          ))}
-        </ul>
-      </Section>
+      {/* Problems → fixes */}
+      <Band tone="ink">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <H2>{h.problemsTitle}</H2>
+            <p className="mt-4 text-lg text-white/60">{h.problemsSub}</p>
+          </div>
+          <ul className="divide-y divide-white/10 border-y border-white/10">
+            {h.problems.map((p) => (
+              <li key={p.pain} className="grid gap-2 py-5 sm:grid-cols-[1.3fr_auto_0.9fr] sm:items-center sm:gap-6">
+                <span className="text-lg text-white/80">{p.pain}</span>
+                <span className="hidden text-signal sm:block"><Arrow /></span>
+                <span className="text-lg font-medium text-signal">{p.fix}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Band>
 
-      <Section className="py-12">
-        <h2 className="text-2xl font-bold sm:text-3xl">{h.howTitle}</h2>
-        <ol className="mt-6 grid gap-6 sm:grid-cols-3">
-          {h.steps.map((s, i) => (
-            <li key={s.title} className="rounded-2xl border border-line bg-white p-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white font-bold">{i + 1}</span>
-              <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 text-muted">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {/* How it works as a timeline scale */}
+      <Band tone="alu">
+        <H2 className="max-w-3xl">{h.howTitle}</H2>
+        <div className="relative mt-14">
+          <div className="absolute top-[7px] right-0 left-0 hidden h-0.5 bg-ink/15 md:block" aria-hidden />
+          <div className="absolute top-[7px] left-0 hidden h-0.5 w-2/3 bg-ink md:block" aria-hidden />
+          <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {h.steps.map((s, i) => (
+              <li key={s.title} className="relative border-l-2 border-ink/15 pl-6 md:border-l-0 md:pl-0">
+                <span
+                  className={`absolute top-0 -left-[9px] h-4 w-4 rounded-full ring-4 ring-alu md:static md:block ${i === 2 ? "bg-signal" : "bg-ink"}`}
+                  aria-hidden
+                />
+                <p className="text-sm font-medium text-muted md:mt-6">{s.when}</p>
+                <h3 className="mt-2 text-2xl font-medium tracking-tight">{s.title}</h3>
+                <p className="mt-3 max-w-sm text-ink/70">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Band>
 
-      <Section className="py-12">
-        <h2 className="text-2xl font-bold sm:text-3xl">{h.examplesTitle}</h2>
-        <p className="mt-2 text-sm text-muted">{h.examplesNote}</p>
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+      {/* Examples */}
+      <Band tone="white">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <H2 className="max-w-2xl">{h.examplesTitle}</H2>
+          <p className="max-w-sm text-sm text-muted">{h.examplesNote}</p>
+        </div>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {h.examples.map((e) => (
-            <article key={e.title} className="flex flex-col rounded-2xl border border-line bg-white p-6">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wide text-accent">{e.tag}</span>
-                <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-dark">{e.saved}</span>
-              </div>
-              <h3 className="mt-3 text-lg font-semibold">{e.title}</h3>
-              <p className="mt-3 text-sm"><span className="font-semibold">Before: </span><span className="text-muted">{e.before}</span></p>
-              <p className="mt-2 text-sm"><span className="font-semibold">After: </span><span className="text-muted">{e.after}</span></p>
-              <p className="mt-auto pt-4 text-xs text-muted">{e.tools.join(" · ")}</p>
+            <article key={e.title} className="flex flex-col rounded-[28px] bg-alu p-7">
+              <p className="text-sm font-medium text-muted">{e.tag}</p>
+              <h3 className="mt-2 text-2xl font-medium leading-tight tracking-tight">{e.title}</h3>
+              <p className="mt-6 flex items-baseline gap-2">
+                <span className="text-6xl font-medium tracking-tight text-signal tabular-nums">{e.saved}</span>
+                <span className="text-muted">{h.savedUnit}</span>
+              </p>
+              <dl className="mt-6 space-y-4 text-[15px]">
+                <div>
+                  <dt className="font-medium">{h.before}</dt>
+                  <dd className="mt-1 text-ink/70">{e.before}</dd>
+                </div>
+                <div className="rounded-2xl bg-white p-4">
+                  <dt className="font-medium">{h.after}</dt>
+                  <dd className="mt-1 text-ink/70">{e.after}</dd>
+                </div>
+              </dl>
+              <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                {e.tools.map((tool) => (
+                  <li key={tool} className="rounded-full bg-white px-3 py-1 text-xs font-medium ring-1 ring-ink/10">
+                    {tool}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
-      </Section>
+      </Band>
 
-      <Section className="py-12">
-        <div className="rounded-3xl border border-line bg-white p-8 sm:p-10">
-          <h2 className="text-2xl font-bold sm:text-3xl">{h.personalTitle}</h2>
-          <p className="mt-3 max-w-2xl text-lg text-muted">{h.personalBody}</p>
-          <ButtonLink href={`${audit}?for=personal`} variant="secondary" className="mt-6">{h.personalCta}</ButtonLink>
+      {/* Individuals */}
+      <Band tone="signal" inner="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <H2>{h.personalTitle}</H2>
+          <p className="mt-5 max-w-xl text-lg text-ink/80">{h.personalBody}</p>
+          <ButtonLink href={`${audit}?for=personal`} className="mt-8">
+            {h.personalCta} <Arrow />
+          </ButtonLink>
         </div>
-      </Section>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {h.personalItems.map((item) => (
+            <li key={item} className="rounded-2xl bg-ink/90 p-5 text-lg font-medium text-white">
+              <span className="mb-6 block h-2 w-2 rounded-full bg-signal" aria-hidden />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Band>
 
-      <Section className="py-12">
-        <div className="rounded-3xl bg-ink p-8 text-white sm:p-12">
-          <h2 className="text-2xl font-bold sm:text-4xl">{h.finalTitle}</h2>
-          <p className="mt-3 text-lg text-white/70">{h.finalBody}</p>
-          <ButtonLink href={audit} className="mt-6">{h.primaryCta}</ButtonLink>
+      {/* Final CTA */}
+      <Band tone="ink" inner="text-center">
+        <H2 className="mx-auto max-w-3xl">{h.finalTitle}</H2>
+        <p className="mt-4 text-lg text-white/60">{h.finalBody}</p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href={audit} variant="signal">
+            {h.primaryCta} <Arrow />
+          </ButtonLink>
+          <ButtonLink href={site.bookingUrl} variant="ghost-light">
+            {h.secondaryCta}
+          </ButtonLink>
         </div>
-      </Section>
+      </Band>
     </>
   );
 }
