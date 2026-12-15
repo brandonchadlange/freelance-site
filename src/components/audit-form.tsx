@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Dictionary } from "@/i18n/en";
 import type { AuditInput, AuditResult } from "@/lib/audit-schema";
+import { track } from "@/lib/analytics";
 
 type AuditResponse = {
   auditId: string | null;
@@ -33,6 +34,13 @@ export function AuditForm({
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [audit, setAudit] = useState<AuditResponse | null>(null);
   const [leadStatus, setLeadStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [started, setStarted] = useState(false);
+
+  function onFirstInput() {
+    if (started) return;
+    setStarted(true);
+    track("audit_started", { audience });
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,6 +48,8 @@ export function AuditForm({
     const utm = Object.fromEntries(
       [...searchParams.entries()].filter(([k]) => k.startsWith("utm_")),
     );
+    const hoursPerWeek = Number(form.get("hours"));
+    track("audit_submitted", { audience, hours_per_week: hoursPerWeek });
     setStatus("loading");
     try {
       const res = await fetch("/api/audit", {
@@ -49,17 +59,25 @@ export function AuditForm({
           audience,
           about: form.get("about"),
           task: form.get("task"),
-          hoursPerWeek: Number(form.get("hours")),
+          hoursPerWeek,
           website: form.get("website") ?? "",
           locale,
           utm,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      setAudit(await res.json());
+      const data: AuditResponse = await res.json();
+      setAudit(data);
       setStatus("idle");
-    } catch {
+      track("audit_completed", {
+        audience,
+        audit_id: data.auditId,
+        idea_titles: data.result.ideas.map((i) => i.title),
+        hours_saved_total: data.result.ideas.reduce((sum, i) => sum + i.hoursSavedPerWeek, 0),
+      });
+    } catch (err) {
       setStatus("error");
+      track("audit_failed", { audience, reason: String(err) });
     }
   }
 
@@ -81,6 +99,7 @@ export function AuditForm({
       });
       if (!res.ok) throw new Error(String(res.status));
       setLeadStatus("done");
+      track("lead_submitted", { audience: audit.input.audience, audit_id: audit.auditId });
     } catch {
       setLeadStatus("error");
     }
@@ -154,7 +173,10 @@ export function AuditForm({
           <h3 className="text-xl font-medium tracking-tight">{t.bookTitle}</h3>
           <p className="mt-1 text-white/70">{audit.result.firstStep}</p>
           <p className="mt-1 text-white/70">{t.bookBody}</p>
-          <a href={bookingUrl} className="mt-5 inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-medium text-ink hover:bg-[#ff6a26]">
+          <a
+            href={bookingUrl}
+            onClick={() => track("booking_clicked", { location: "audit_result", audit_id: audit.auditId })}
+            className="mt-5 inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-medium text-ink hover:bg-[#ff6a26]">
             {t.bookCta}
           </a>
         </div>
@@ -172,7 +194,7 @@ export function AuditForm({
 
   const personal = audience === "personal";
   return (
-    <form onSubmit={onSubmit} className="space-y-6">
+    <form onSubmit={onSubmit} onInput={onFirstInput} className="space-y-6">
       <fieldset>
         <legend className="mb-2 font-medium">{t.audienceLabel}</legend>
         <div className="grid grid-cols-2 gap-3">

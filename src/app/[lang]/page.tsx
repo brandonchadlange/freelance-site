@@ -1,6 +1,7 @@
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Arrow, Band, ButtonLink, H2 } from "@/components/ui";
 import { AutomationPanel } from "@/components/automation-panel";
+import { HeroHeadline } from "@/components/hero-headline";
 import { localePath } from "@/lib/paths";
 import { site } from "@/lib/site";
 
@@ -14,16 +15,13 @@ export default async function HomePage() {
       {/* Hero */}
       <Band tone="alu" className="!pt-10 sm:!pt-16" inner="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
         <div>
-          <h1 className="text-[44px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-7xl">{h.title}</h1>
-          <p className="mt-4 text-2xl font-medium leading-tight tracking-tight text-muted sm:text-3xl">
-            {h.titleSecond}
-          </p>
+          <HeroHeadline control={{ title: h.title, second: h.titleSecond }} variants={h.headlineVariants} />
           <p className="mt-6 max-w-xl text-lg text-ink/80">{h.subtitle}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={audit}>
+            <ButtonLink href={audit} track={{ event: "cta_clicked", location: "hero" }}>
               {h.primaryCta} <Arrow />
             </ButtonLink>
-            <ButtonLink href={site.bookingUrl} variant="secondary">
+            <ButtonLink href={site.bookingUrl} variant="secondary" track={{ event: "booking_clicked", location: "hero" }}>
               {h.secondaryCta}
             </ButtonLink>
           </div>
@@ -122,7 +120,7 @@ export default async function HomePage() {
         <div>
           <H2>{h.personalTitle}</H2>
           <p className="mt-5 max-w-xl text-lg text-ink/80">{h.personalBody}</p>
-          <ButtonLink href={`${audit}?for=personal`} className="mt-8">
+          <ButtonLink href={`${audit}?for=personal`} className="mt-8" track={{ event: "cta_clicked", location: "personal" }}>
             {h.personalCta} <Arrow />
           </ButtonLink>
         </div>
@@ -141,10 +139,10 @@ export default async function HomePage() {
         <H2 className="mx-auto max-w-3xl">{h.finalTitle}</H2>
         <p className="mt-4 text-lg text-white/60">{h.finalBody}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href={audit} variant="signal">
+          <ButtonLink href={audit} variant="signal" track={{ event: "cta_clicked", location: "final" }}>
             {h.primaryCta} <Arrow />
           </ButtonLink>
-          <ButtonLink href={site.bookingUrl} variant="ghost-light">
+          <ButtonLink href={site.bookingUrl} variant="ghost-light" track={{ event: "booking_clicked", location: "final" }}>
             {h.secondaryCta}
           </ButtonLink>
         </div>
