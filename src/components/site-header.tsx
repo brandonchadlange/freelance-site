@@ -18,8 +18,8 @@ export async function SiteHeader() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   const link = "hidden rounded-full px-3 py-2 text-ink/70 hover:text-ink sm:block";
   return (
-    <header className="sticky top-0 z-20 border-b border-ink/10 bg-alu/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-[5vw]">
+    <header className="sticky top-0 z-20 border-b border-ink/10 bg-alu/85 px-4 backdrop-blur-md sm:px-[5vw]">
+      <div className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 py-3">
         <Link href={localePath(locale)} aria-label={site.name}>
           <Logo />
         </Link>
