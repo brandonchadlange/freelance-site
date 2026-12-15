@@ -1,4 +1,4 @@
--- Run once against your Postgres database (e.g. Neon via the Vercel Marketplace).
+-- The site runs these automatically on first use (src/lib/db.ts). You can also run them by hand.
 create extension if not exists pgcrypto;
 
 create table if not exists audits (

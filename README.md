@@ -22,7 +22,7 @@ npm run dev
 ## Deploy on Vercel
 
 1. Import this repo in Vercel.
-2. Add a Postgres database from the Vercel Marketplace (Neon) and run `db/schema.sql` against it.
+2. Add a Postgres database from the Vercel Marketplace (Neon). The site creates its tables on first use (`db/schema.sql` shows what it creates).
 3. Create a Resend account, verify your domain, and set the email variables.
 4. Create a free Cal.com account with a 20-minute event and set `NEXT_PUBLIC_BOOKING_URL`.
 5. Create a PostHog project (EU cloud), turn on **cookieless server hash mode** in its settings, and set
