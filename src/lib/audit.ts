@@ -1,9 +1,15 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { getVercelOidcToken } from "@vercel/oidc";
 import { auditResultSchema, type AuditInput, type AuditResult } from "./audit-schema";
 
-const client = new Anthropic();
+// Claude is called through Vercel AI Gateway. On Vercel, the project's OIDC token authenticates
+// automatically; locally, set AI_GATEWAY_API_KEY (or run `vercel env pull` to get an OIDC token).
+async function gatewayClient() {
+  const apiKey = process.env.AI_GATEWAY_API_KEY || (await getVercelOidcToken());
+  return new Anthropic({ apiKey, baseURL: process.env.AI_GATEWAY_BASE_URL ?? "https://ai-gateway.vercel.sh" });
+}
 
 const systemPrompt = (audience: string) => `You write instant "AI & Automation Audits" for the website of Brandon Lange, a freelancer who builds AI and automation for small businesses and individuals.
 
@@ -30,12 +36,12 @@ export async function generateAudit(input: AuditInput): Promise<AuditResult> {
     `Hours per week on it: ${input.hoursPerWeek}`,
   ].join("\n");
 
-  const response = await client.beta.messages.parse({
-    model: process.env.AUDIT_MODEL ?? "claude-opus-5-5",
+  const client = await gatewayClient();
+  // AI Gateway handles provider failover (Anthropic, Bedrock, Vertex), so no extra fallback config is needed.
+  const response = await client.messages.parse({
+    model: process.env.AUDIT_MODEL ?? "anthropic/claude-opus-5-5",
     max_tokens: 8000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low", format: betaZodOutputFormat(auditResultSchema) },
+    output_config: { effort: "low", format: zodOutputFormat(auditResultSchema) },
     system: systemPrompt(who),
     messages: [{ role: "user", content: userContent }],
   });
