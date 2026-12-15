@@ -7,14 +7,14 @@ Next.js 16 site that turns visitors into leads with a free, AI-generated **AI & 
 - `src/app/[lang]/` – pages (home, services, about, audit). All copy lives in `src/i18n/en.ts`.
 - `src/proxy.ts` – redirects `/` and other locale-less paths to `/en`. To add a language, add it to
   `src/i18n/config.ts` and create a matching dictionary next to `en.ts`.
-- `src/app/api/audit` – takes the visitor's answers, asks Claude for 3 automation ideas, stores the audit.
+- `src/app/api/audit` – takes the visitor's answers, asks Claude (via Vercel AI Gateway) for 3 automation ideas, stores the audit.
 - `src/app/api/lead` – saves the visitor's email, emails them the full plan, and notifies Brandon.
 - `db/schema.sql` – the `audits` and `leads` tables.
 
 ## Run locally
 
 ```bash
-cp .env.example .env.local   # fill in at least ANTHROPIC_API_KEY
+cp .env.example .env.local   # fill in at least AI_GATEWAY_API_KEY
 npm install
 npm run dev
 ```
@@ -63,7 +63,7 @@ Nothing changes on the live site until you merge the PR. The rules Claude follow
 
 Setup (GitHub → Settings):
 
-1. **Secrets and variables → Actions → Secrets:** `ANTHROPIC_API_KEY`, `POSTHOG_PERSONAL_API_KEY` (a PostHog
+1. **Secrets and variables → Actions → Secrets:** `AI_GATEWAY_API_KEY` (an AI Gateway API key; Claude Code runs through the gateway), `POSTHOG_PERSONAL_API_KEY` (a PostHog
    personal API key with "Query" read access), `POSTHOG_PROJECT_ID`, and `DATABASE_URL`.
 2. **Actions → General → Workflow permissions:** allow "Read and write permissions" and tick
    "Allow GitHub Actions to create and approve pull requests".
