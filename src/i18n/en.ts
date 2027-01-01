@@ -9,6 +9,7 @@ const en = {
     about: "About",
     audit: "Free audit",
     book: "Book a call",
+    menu: "Menu",
   },
   home: {
     title: "Get your hours back.",
@@ -27,17 +28,21 @@ const en = {
       "Plain English, no jargon",
       "For businesses and individuals",
     ],
+    // The week planner in the hero. Hours are counted from the blocks in week-planner.tsx.
     panel: {
-      label: "This week, on autopilot",
-      readout: "hours saved",
-      scaleStart: "0 h",
-      scaleEnd: "10 h",
-      flows: [
-        { trigger: "New order email", action: "AI files it in your sheet", result: "Customer updated", count: "42 runs" },
-        { trigger: "Same question again", action: "AI drafts the answer", result: "Sent for approval", count: "31 runs" },
-        { trigger: "Invoice overdue", action: "Friendly reminder", result: "Paid", count: "6 runs" },
-      ],
-      footnote: "Illustration of a typical small-business setup",
+      title: "What would you hand over?",
+      tasks: {
+        orders: { label: "Copying orders into a spreadsheet", short: "Copy orders" },
+        questions: { label: "Answering the same questions", short: "Same questions" },
+        invoices: { label: "Chasing unpaid invoices", short: "Chase invoices" },
+        report: { label: "Putting the weekly report together", short: "Weekly report" },
+      },
+      own: { clients: "Client work", planning: "Planning", suppliers: "Suppliers", team: "Team time" },
+      free: "Yours again",
+      hourUnit: "h",
+      readout: "hours back every week",
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      footnote: "An example week, not a real client's",
     },
     problemsTitle: "Sound familiar?",
     problemsSub: "These are the hours I take off your plate.",
@@ -208,6 +213,8 @@ const en = {
     taskLabel: "What task eats the most of your time?",
     taskPlaceholder:
       "e.g. Answering the same customer emails, copying orders into a spreadsheet, tracking our household budget…",
+    hoursUnit: "hours",
+    perWeek: "h a week",
     hoursLabel: "Roughly how many hours a week does it take?",
     submit: "Show me what I can automate",
     loading: "Looking at your situation…",
