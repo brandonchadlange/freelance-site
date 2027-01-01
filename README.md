@@ -51,9 +51,9 @@ In PostHog, create a **funnel**: `$pageview` → `audit_started` → `audit_comp
 
 ### Headline experiment
 
-The hero headline is an A/B test on the feature flag `hero-headline`. In PostHog, create an experiment with that
-flag key and the variants `control`, `plain-ai` and `boring-parts`, with `lead_submitted` as the goal. The variant
-copy lives in `home.headlineVariants` in `src/i18n/en.ts`; add a variant there and in PostHog to test new copy.
+The hero headline can run an A/B test on the PostHog feature flag `hero-headline`. No test is running now, because
+the site needs more traffic first. To start one, add a variant to `home.headlineVariants` in `src/i18n/en.ts` and
+create a PostHog experiment with that flag key, the same variant name plus `control`, and `lead_submitted` as the goal.
 
 ## Weekly self-improvement
 

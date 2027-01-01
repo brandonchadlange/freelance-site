@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { Arrow, Band, ButtonLink } from "@/components/ui";
+import { Arrow, ButtonLink, H1, Section } from "@/components/ui";
+import { coffeeMachine } from "@/lib/art";
 import { pageMetadata } from "@/lib/metadata";
 import { localePath } from "@/lib/paths";
 
@@ -14,25 +16,25 @@ export default async function AboutPage() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   const a = dict.about;
   return (
-    <Band tone="alu" inner="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-      {/* Portrait slot: replace with a real photo in /public when you have one. */}
-      <div className="panel-dark relative aspect-[4/5] overflow-hidden rounded-[28px]">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[160px] font-medium leading-none tracking-tighter text-white/90">B</span>
-          <span className="absolute right-10 bottom-10 h-6 w-6 rounded-full bg-signal" />
-        </div>
-      </div>
+    <Section className="!pt-10 sm:!pt-16" inner="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-20">
       <div>
-        <h1 className="text-[44px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-7xl">{a.title}</h1>
+        <H1>{a.title}</H1>
         {a.body.map((p, i) => (
-          <p key={p} className={`mt-6 max-w-xl ${i === 0 ? "text-2xl leading-snug font-medium tracking-tight" : "text-lg text-ink/75"}`}>
+          <p
+            key={p}
+            className={i === 0 ? "mt-7 text-2xl leading-[1.3] font-medium tracking-[-0.02em] sm:text-[28px]" : "mt-5 text-lg leading-relaxed text-muted"}
+          >
             {p}
           </p>
         ))}
-        <ButtonLink href={localePath(locale, "/audit")} className="mt-10" track={{ event: "cta_clicked", location: "about" }}>
+        <ButtonLink href={localePath(locale, "/audit")} className="mt-9 w-full sm:w-auto" track={{ event: "cta_clicked", location: "about" }}>
           {a.cta} <Arrow />
         </ButtonLink>
       </div>
-    </Band>
+      {/* A portrait belongs here once there is a real photo. */}
+      <div className="flex items-end overflow-hidden rounded-[30px] bg-cream sm:rounded-[40px] lg:min-h-[520px] lg:items-center">
+        <Image src={coffeeMachine} alt="" preload sizes="(min-width: 1024px) 520px, 92vw" className="w-full" />
+      </div>
+    </Section>
   );
 }

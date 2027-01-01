@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import posthog from "posthog-js";
+import { H1 } from "./ui";
 
 type Copy = { title: string; second: string };
 
@@ -22,8 +23,8 @@ export function HeroHeadline({ control, variants }: { control: Copy; variants: R
 
   return (
     <>
-      <h1 className="text-[44px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-7xl">{copy.title}</h1>
-      <p className="mt-4 text-2xl font-medium leading-tight tracking-tight text-muted sm:text-3xl">{copy.second}</p>
+      <H1>{copy.title}</H1>
+      <p className="mt-5 max-w-[530px] text-lg leading-normal text-muted sm:mt-7 sm:text-xl sm:leading-normal">{copy.second}</p>
     </>
   );
 }

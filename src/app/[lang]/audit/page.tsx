@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { Band } from "@/components/ui";
+import { H1, Section, Tick } from "@/components/ui";
 import { AuditForm } from "@/components/audit-form";
+import { priceArt } from "@/lib/art";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -16,24 +18,24 @@ export default async function AuditPage() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   const t = dict.audit;
   return (
-    <Band tone="alu" className="!pt-10 sm:!pt-16" inner="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+    <Section className="!pt-8 sm:!pt-14" inner="grid gap-9 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-16">
       <div className="lg:sticky lg:top-28">
-        <h1 className="text-[40px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-6xl">{t.title}</h1>
-        <p className="mt-5 text-lg text-ink/75">{t.subtitle}</p>
-        <ul className="mt-8 space-y-3">
+        <H1 className="xl:!text-[64px]">{t.title}</H1>
+        <p className="mt-5 text-lg leading-normal text-muted sm:text-xl">{t.subtitle}</p>
+        <ul className="mt-6 space-y-3">
           {t.promise.map((p) => (
-            <li key={p} className="flex items-center gap-3 text-[17px]">
-              <span className="h-2 w-2 flex-none rounded-full bg-signal" aria-hidden />
-              {p}
+            <li key={p} className="flex gap-3 text-[17px]">
+              <Tick /> {p}
             </li>
           ))}
         </ul>
+        <Image src={priceArt[0]} alt="" sizes="380px" className="mt-4 hidden w-full max-w-[380px] lg:block" />
       </div>
-      <div className="panel rounded-[28px] p-5 sm:p-9">
+      <div className="-mx-2.5 rounded-[30px] border-[1.5px] border-line p-5 sm:mx-0 sm:p-10">
         <Suspense>
           <AuditForm t={t} locale={locale} bookingUrl={site.bookingUrl} />
         </Suspense>
       </div>
-    </Band>
+    </Section>
   );
 }
