@@ -34,7 +34,7 @@ export async function sendPlanToVisitor(to: string, name: string, result: AuditR
       <p>${esc(result.headline)}</p>
       ${planHtml(result)}
       <p><strong>First step:</strong> ${esc(result.firstStep)}</p>
-      <p>Want me to build it for you? <a href="${site.bookingUrl}">Book a free 20-minute call</a>, or just reply to this email.</p>
+      <p>Want me to build it for you? <a href="${site.bookingUrl}">Book a free 15-minute call</a>, or just reply to this email.</p>
       <p>Brandon</p></div>`,
   });
 }

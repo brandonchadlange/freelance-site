@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Arrow, Band, ButtonLink, H1, H2, Tick } from "@/components/ui";
+import { pageMetadata } from "@/lib/metadata";
 import { localePath } from "@/lib/paths";
 import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = await getDictionary();
-  return { title: dict.nav.services, description: dict.services.subtitle };
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const m = dict.services;
+  return pageMetadata({ locale, path: "/services", title: m.metaTitle, description: m.metaDescription });
 }
 
 export default async function ServicesPage() {

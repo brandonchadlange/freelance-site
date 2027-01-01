@@ -11,7 +11,9 @@ export function proxy(request: NextRequest) {
   if (hasLocale) return;
 
   request.nextUrl.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  // 308 (permanent) so Google lists the /en address. Browsers remember permanent redirects, so switch back
+  // to a temporary one (307) before choosing the locale per visitor.
+  return NextResponse.redirect(request.nextUrl, 308);
 }
 
 export const config = {

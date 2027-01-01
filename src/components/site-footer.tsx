@@ -15,6 +15,7 @@ export async function SiteFooter() {
         </div>
         <nav className="flex flex-wrap gap-x-6">
           <Link href={localePath(locale, "/services")} className={link}>{dict.nav.services}</Link>
+          <Link href={localePath(locale, "/guides")} className={link}>{dict.nav.guides}</Link>
           <Link href={localePath(locale, "/about")} className={link}>{dict.nav.about}</Link>
           <Link href={localePath(locale, "/audit")} className={link}>{dict.nav.audit}</Link>
           <a href={site.bookingUrl} className={link}>{dict.nav.book}</a>

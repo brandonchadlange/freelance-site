@@ -1,12 +1,19 @@
+import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Arrow, Band, ButtonLink, H2, HourCells, Tick } from "@/components/ui";
 import { WeekPlanner } from "@/components/week-planner";
 import { HeroHeadline } from "@/components/hero-headline";
+import { pageMetadata } from "@/lib/metadata";
 import { localePath } from "@/lib/paths";
 import { site } from "@/lib/site";
 
 /** Which of the ten working days each "how it works" step starts on. */
 const STEP_DAYS = [0, 3, 7];
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return pageMetadata({ locale, title: dict.meta.title, description: dict.meta.description });
+}
 
 export default async function HomePage() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);

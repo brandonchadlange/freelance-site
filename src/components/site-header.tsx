@@ -23,6 +23,7 @@ export async function SiteHeader() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   const links = [
     { href: localePath(locale, "/services"), label: dict.nav.services },
+    { href: localePath(locale, "/guides"), label: dict.nav.guides },
     { href: localePath(locale, "/about"), label: dict.nav.about },
   ];
   return (
