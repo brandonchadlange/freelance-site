@@ -15,109 +15,72 @@ const en = {
     menu: "Menu",
   },
   home: {
-    title: "Get your hours back.",
-    titleSecond: "Simple AI automation, built for you.",
+    title: "I set up AI and automation for small businesses.",
+    titleSecond:
+      "Does someone on your team retype orders, answer the same questions or chase late invoices? I can build something that does most of that work. You know the price before I start.",
     // Headline A/B test (PostHog flag "hero-headline"). "control" uses title/titleSecond above.
-    headlineVariants: {
-      "plain-ai": { title: "AI for your business, without the learning curve.", second: "I find the busywork and make it run itself." },
-      "boring-parts": { title: "Stop doing the boring parts.", second: "I'll automate them for you, for a fixed price." },
-    } as Record<string, { title: string; second: string }>,
-    subtitle:
-      "Tell me what eats your week. I'll show you what can run itself, then build it for a fixed price. No jargon, no learning curve.",
-    primaryCta: "Get your free AI audit",
-    secondaryCta: "Book a free 15-min call",
-    trust: [
-      "Fixed prices, no surprises",
-      "Plain English, no jargon",
-      "For businesses and individuals",
-    ],
-    // The week planner in the hero. Hours are counted from the blocks in week-planner.tsx.
-    panel: {
-      title: "What would you hand over?",
-      tasks: {
-        orders: { label: "Copying orders into a spreadsheet", short: "Orders" },
-        questions: { label: "Answering the same questions", short: "Questions" },
-        invoices: { label: "Chasing unpaid invoices", short: "Invoices" },
-        report: { label: "Putting the weekly report together", short: "Report" },
-      },
-      own: { clients: "Client work", planning: "Planning", suppliers: "Suppliers", team: "Team time" },
-      free: "Yours again",
-      hourUnit: "h",
-      readout: "hours back every week",
-      days: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-      footnote: "An example week, not a real client's",
+    // No variants are running. Add one here and in PostHog once there is enough traffic to compare them.
+    headlineVariants: {} as Record<string, { title: string; second: string }>,
+    primaryCta: "Get three ideas for your business",
+    ctaNote: "Free, and takes about 2 minutes. You see the first idea in full without giving your email.",
+    secondaryCta: "Or book a free 15-minute call",
+    example: {
+      emailLabel: "An order email comes in",
+      email: "Hi, can we get 20 of the oak shelves by Friday? Same address as last time. Thanks, Mia",
+      attachment: "1 PDF attached",
+      rowLabel: "AI adds it to your sheet",
+      row: [["Customer", "Mia"], ["Item", "Oak shelf"], ["Quantity", "20"], ["Needed by", "Friday"]],
+      flag: "If a detail is unclear, a person gets the email to check.",
+      note: "A made-up example of a job I can build",
     },
-    problemsTitle: "Sound familiar?",
-    problemsSub: "These are the hours I take off your plate.",
-    problems: [
-      { pain: "Copying the same details between email, spreadsheets and tools", fix: "Data moves itself" },
-      { pain: "Answering the same customer questions over and over", fix: "AI drafts the replies" },
-      { pain: "Chasing invoices, follow-ups and reminders by hand", fix: "Reminders send themselves" },
-      { pain: "Knowing AI could help, but not knowing where to start", fix: "A clear plan in 2 minutes" },
+    jobsTitle: "Jobs I can take off your hands",
+    jobs: [
+      {
+        title: "Order emails",
+        body: "AI reads each email and any PDF with it. The order goes into your spreadsheet or job system.",
+        guide: "order-emails-to-spreadsheet",
+      },
+      {
+        title: "Repeat customer questions",
+        body: "AI writes a reply from your own policies and order data. You check it and press send.",
+        guide: "ai-customer-questions-online-shop",
+      },
+      {
+        title: "Stock in two places",
+        body: "A sale in the shop updates the web shop, and the other way round. You get a warning when stock runs low.",
+        guide: "sync-shop-and-till-stock",
+      },
+      {
+        title: "Late invoices",
+        body: "Polite reminders go out on a schedule. They stop when the customer pays or replies.",
+        guide: "automate-invoice-reminders",
+      },
     ],
-    howTitle: "From first click to running in about a week",
+    jobsLink: "How it works",
+    pricesTitle: "What it costs",
+    pricesSub: "You agree the price before any work starts.",
+    prices: [
+      { what: "One job, set up from start to finish", detail: "Ready in 5 working days", price: 750, monthly: false },
+      { what: "Up to three jobs, plus an AI assistant and training for your team", detail: "Ready in 2 to 3 weeks", price: 1950, monthly: false },
+      { what: "I keep it running and make one small improvement a month", detail: "Optional. Cancel any time", price: 350, monthly: true },
+    ],
+    pricesLink: "See what's included",
+    howTitle: "How it works",
     steps: [
-      {
-        when: "Today",
-        title: "Tell me what eats your time",
-        body: "Take the free 2-minute audit. You get concrete automation ideas instantly.",
-      },
-      {
-        when: "This week",
-        title: "We talk for 15 minutes",
-        body: "A free call where I show you exactly how I'd build it and what it costs.",
-      },
-      {
-        when: "About a week later",
-        title: "I build it, you get your hours back",
-        body: "Fixed price, clear timeline, and a simple handover so you're never stuck.",
-      },
+      { title: "Tell me about the job", body: "Take the free audit or book a call." },
+      { title: "We talk for 15 minutes", body: "I show you how I'd build it and what it would cost." },
+      { title: "I build and test it", body: "It works with the tools you already use. You get a short video that shows you how to run it." },
     ],
-    examplesTitle: "What this looks like in practice",
-    savedUnit: "hours a week back",
-    before: "Before",
-    after: "After",
-    examplesNote:
-      "Example walkthroughs showing the kind of work I do. They are illustrations, not client stories.",
-    examples: [
-      {
-        tag: "Ecommerce",
-        title: "Customer questions that answer themselves",
-        before:
-          "The owner spends an hour a day answering where-is-my-order, returns and sizing questions.",
-        after:
-          "AI answers the top 20 questions using the shop's own policies and order data. Everything else goes to the owner, with one daily summary.",
-        tools: ["Shopify", "Help desk", "Claude"],
-        saved: 6,
-      },
-      {
-        tag: "Retail",
-        title: "Stock that reorders itself",
-        before:
-          "Stock counts are reconciled by hand between the till and the web shop, and reorders happen when someone notices.",
-        after:
-          "Sales and stock sync automatically, low-stock alerts trigger draft supplier orders, and a weekly AI summary shows what's selling.",
-        tools: ["POS", "Google Sheets", "Make / n8n"],
-        saved: 4,
-      },
-      {
-        tag: "Logistics",
-        title: "Orders from email to jobs, automatically",
-        before:
-          "Orders and delivery notes arrive by email and are retyped into a spreadsheet, then customers call to ask for updates.",
-        after:
-          "AI reads incoming emails and PDFs, creates the job, and customers get automatic status updates.",
-        tools: ["Email", "Claude", "TMS / Sheets"],
-        saved: 8,
-      },
+    questionsTitle: "Good questions to ask me",
+    questions: [
+      { q: "Who will I deal with?", a: "Me, Brandon. I take the call, build the work and hand it over. I have a soft spot for online shops, retail and logistics." },
+      { q: "What if the AI gets it wrong?", a: "Unclear cases go to a person. You can also check replies before they go out." },
+      { q: "Will I pay for other tools?", a: "Usually, yes. Most automation tools and AI services charge by use. Ask me for an estimate before you decide." },
+      { q: "Do you help individuals?", a: "Yes. From €150, we spend 90 minutes on a call and set up one or two automations together." },
     ],
-    personalTitle: "Not a business? I help individuals too.",
-    personalItems: ["Budgets that update themselves", "An inbox that sorts itself", "Bills and renewals tracked", "A smart home that follows your routine"],
-    personalBody:
-      "Automate your home, your finances, your inbox or your personal admin. From budgets that update themselves to an AI assistant that actually knows your routines.",
-    personalCta: "Get ideas for your life",
-    finalTitle: "Find out what you could automate, in 2 minutes.",
-    finalBody: "Free, instant, and no sales pitch until you ask for one.",
+    finalTitle: "Which job would you hand over first?",
+    finalLabel: "Tell me in a sentence or two",
+    finalPlaceholder: "e.g. Every morning I copy orders from my email into a spreadsheet",
   },
   services: {
     metaTitle: "AI automation services and fixed prices",
@@ -226,7 +189,7 @@ const en = {
     taskPlaceholder:
       "e.g. Answering the same customer emails, copying orders into a spreadsheet, tracking our household budget…",
     hoursUnit: "hours",
-    perWeek: "h a week",
+    perWeek: "hours a week",
     hoursLabel: "Roughly how many hours a week does it take?",
     submit: "Show me what I can automate",
     loading: "Looking at your situation…",
@@ -264,7 +227,7 @@ const en = {
     items: guides,
   },
   footer: {
-    tagline: "Simple AI automation, built for you.",
+    tagline: "AI and automation for small businesses.",
     rights: "All rights reserved.",
   },
 };

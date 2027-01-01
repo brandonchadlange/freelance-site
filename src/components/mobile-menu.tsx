@@ -20,7 +20,7 @@ export function MobileMenu({ label, links }: { label: string; links: { href: str
       <ul className="absolute inset-x-0 top-full border-t border-line bg-white px-4 pb-4">
         {links.map((l) => (
           <li key={l.href} className="border-b border-line last:border-0">
-            <Link href={l.href} onClick={close} className="flex min-h-14 items-center text-xl font-semibold">{l.label}</Link>
+            <Link href={l.href} onClick={close} className="flex min-h-14 items-center text-lg font-medium">{l.label}</Link>
           </li>
         ))}
       </ul>

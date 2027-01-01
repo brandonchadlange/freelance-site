@@ -17,22 +17,22 @@ export default async function GuidesPage() {
 
   return (
     <>
-      <Band tone="signal" className="!pt-10 sm:!pt-20">
+      <Band tone="alu" className="!pb-12">
         <H1 className="max-w-4xl">{g.title}</H1>
-        <p className="mt-6 max-w-2xl text-lg sm:text-xl">{g.subtitle}</p>
+        <p className="mt-6 max-w-2xl text-lg text-ink/75">{g.subtitle}</p>
       </Band>
 
-      <Band tone="alu">
-        <ul className="grid gap-4 md:grid-cols-2">
+      <Band tone="alu" className="!pt-0">
+        <ul className="grid gap-5 md:grid-cols-2">
           {g.items.map((item) => (
             <li key={item.slug}>
               <Link
                 href={localePath(locale, `/guides/${item.slug}`)}
-                className="panel flex h-full flex-col rounded-2xl p-6 transition-colors hover:bg-signal/25 sm:p-9"
+                className="panel flex h-full flex-col rounded-2xl p-7 sm:p-9"
               >
-                <h2 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h2>
-                <p className="mt-3 text-muted">{item.description}</p>
-                <span className="mt-auto flex items-center gap-2 pt-6 font-semibold text-biro">
+                <h2 className="text-2xl font-medium leading-tight tracking-tight">{item.title}</h2>
+                <p className="mt-3 text-ink/70">{item.description}</p>
+                <span className="mt-auto flex items-center gap-2 pt-6 font-medium">
                   {g.read} <Arrow />
                 </span>
               </Link>

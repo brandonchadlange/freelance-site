@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import type { Dictionary } from "@/i18n/en";
 import type { AuditInput, AuditResult } from "@/lib/audit-schema";
 import { track } from "@/lib/analytics";
-import { HourCells } from "./ui";
+import { TASK_KEY } from "./task-starter";
 
 type AuditResponse = {
   auditId: string | null;
@@ -17,7 +17,7 @@ type AuditResponse = {
 const HOUR_OPTIONS = [1, 2, 3, 5, 8, 10, 15, 20];
 
 const field =
-  "w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-[17px] outline-none placeholder:text-muted/80 focus:border-biro focus:ring-4 focus:ring-biro/15";
+  "w-full rounded-xl border border-ink/25 bg-white px-4 py-3 text-[17px] outline-none placeholder:text-muted/80 focus:border-signal focus:ring-4 focus:ring-signal/15";
 
 export function AuditForm({
   t,
@@ -38,6 +38,18 @@ export function AuditForm({
   const [started, setStarted] = useState(false);
 
   const resultRef = useRef<HTMLHeadingElement>(null);
+  const taskRef = useRef<HTMLTextAreaElement>(null);
+
+  // Carry over the task if the visitor already described it on the homepage.
+  useEffect(() => {
+    try {
+      const task = sessionStorage.getItem(TASK_KEY);
+      if (task && taskRef.current && !taskRef.current.value) taskRef.current.value = task;
+      sessionStorage.removeItem(TASK_KEY);
+    } catch {
+      // Storage can be blocked. The field just starts empty.
+    }
+  }, []);
 
   // The result replaces a taller form, so bring its heading into view and move focus to it.
   useEffect(() => {
@@ -117,18 +129,17 @@ export function AuditForm({
     const unlocked = leadStatus === "done";
     return (
       <div aria-live="polite">
-        <h2 ref={resultRef} tabIndex={-1} className="scroll-mt-28 text-3xl font-extrabold tracking-tight outline-none sm:text-4xl">{t.resultTitle}</h2>
+        <h2 ref={resultRef} tabIndex={-1} className="scroll-mt-28 text-3xl font-medium tracking-tight outline-none sm:text-4xl">{t.resultTitle}</h2>
         <p className="mt-2 text-lg text-muted">{audit.result.headline}</p>
 
-        <ol className="mt-6 border-t-2 border-ink">
+        <ol className="mt-6 border-t border-ink">
           {audit.result.ideas.map((idea, i) => {
             const open = i === 0 || unlocked;
             return (
               <li key={idea.title} className="border-b border-line py-7">
-                <h3 className="text-2xl font-bold leading-tight tracking-tight">{idea.title}</h3>
+                <h3 className="text-2xl font-medium leading-tight tracking-tight">{idea.title}</h3>
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <HourCells hours={idea.hoursSavedPerWeek} />
-                  <span className="font-semibold">{t.hoursSaved}: ~{idea.hoursSavedPerWeek} {t.perWeek}</span>
+                  <span className="font-medium">{t.hoursSaved}: ~{idea.hoursSavedPerWeek} {t.perWeek}</span>
                 </div>
                 <p className="mt-3">{idea.summary}</p>
                 {open ? (
@@ -151,8 +162,8 @@ export function AuditForm({
         </ol>
 
         {!unlocked && (
-          <form onSubmit={onLead} className="mt-8 rounded-2xl bg-signal p-5 sm:p-7">
-            <h3 className="text-2xl font-bold tracking-tight">{t.lockedTitle}</h3>
+          <form onSubmit={onLead} className="mt-8 rounded-2xl bg-alu p-5 sm:p-7">
+            <h3 className="text-2xl font-medium tracking-tight">{t.lockedTitle}</h3>
             <p className="mt-2">{t.lockedBody}</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1.4fr]">
               <label className="block">
@@ -167,23 +178,23 @@ export function AuditForm({
             <button
               type="submit"
               disabled={leadStatus === "sending"}
-              className="mt-4 min-h-13 w-full cursor-pointer rounded-xl bg-biro px-6 text-[17px] font-semibold text-white hover:bg-biro-dark disabled:opacity-60 sm:w-auto"
+              className="mt-4 min-h-13 w-full cursor-pointer rounded-xl bg-signal px-6 text-[17px] font-medium text-white hover:bg-signal-dark disabled:opacity-60 sm:w-auto"
             >
               {leadStatus === "sending" ? t.unlocking : t.unlock}
             </button>
-            {leadStatus === "error" && <p role="alert" className="mt-3 font-semibold text-red-800">{t.error}</p>}
+            {leadStatus === "error" && <p role="alert" className="mt-3 font-medium text-red-800">{t.error}</p>}
             <p className="mt-3 text-sm">{t.privacy}</p>
           </form>
         )}
 
         <div className="panel-dark mt-4 rounded-2xl p-5 sm:p-7 text-white">
-          <h3 className="text-2xl font-bold tracking-tight">{t.bookTitle}</h3>
+          <h3 className="text-2xl font-medium tracking-tight">{t.bookTitle}</h3>
           <p className="mt-2 text-white/90">{audit.result.firstStep}</p>
           <p className="mt-2 text-white/90">{t.bookBody}</p>
           <a
             href={bookingUrl}
             onClick={() => track("booking_clicked", { location: "audit_result", audit_id: audit.auditId })}
-            className="mt-5 inline-flex min-h-13 items-center rounded-xl bg-signal px-6 text-[17px] font-semibold text-ink hover:bg-signal-dark">
+            className="mt-5 inline-flex min-h-13 items-center rounded-xl bg-white px-6 text-[17px] font-medium text-ink hover:bg-alu-dark">
             {t.bookCta}
           </a>
         </div>
@@ -191,7 +202,7 @@ export function AuditForm({
         <button
           type="button"
           onClick={() => { setAudit(null); setLeadStatus("idle"); }}
-          className="mt-6 min-h-11 cursor-pointer font-semibold text-biro underline underline-offset-4"
+          className="mt-6 min-h-11 cursor-pointer font-medium text-signal underline underline-offset-4"
         >
           {t.startOver}
         </button>
@@ -203,7 +214,7 @@ export function AuditForm({
   return (
     <form onSubmit={onSubmit} onInput={onFirstInput} className="space-y-7">
       <fieldset>
-        <legend className="mb-2.5 text-lg font-bold">{t.audienceLabel}</legend>
+        <legend className="mb-2.5 text-lg font-medium">{t.audienceLabel}</legend>
         <div className="grid grid-cols-2 gap-3">
           {(["business", "personal"] as const).map((a) => (
             <button
@@ -211,7 +222,7 @@ export function AuditForm({
               type="button"
               onClick={() => setAudience(a)}
               aria-pressed={audience === a}
-              className={`min-h-13 cursor-pointer rounded-xl border-2 px-3 py-2.5 font-semibold transition-colors ${audience === a ? "border-biro bg-biro text-white" : "border-line bg-white hover:border-biro"}`}
+              className={`min-h-13 cursor-pointer rounded-xl border px-3 py-2.5 font-medium transition-colors ${audience === a ? "border-signal bg-signal text-white" : "border-ink/25 bg-white hover:border-signal"}`}
             >
               {a === "business" ? t.audienceBusiness : t.audiencePersonal}
             </button>
@@ -220,7 +231,7 @@ export function AuditForm({
       </fieldset>
 
       <label className="block">
-        <span className="mb-2.5 block text-lg font-bold">{personal ? t.aboutLabelPersonal : t.aboutLabelBusiness}</span>
+        <span className="mb-2.5 block text-lg font-medium">{personal ? t.aboutLabelPersonal : t.aboutLabelBusiness}</span>
         <input
           name="about"
           required
@@ -232,17 +243,17 @@ export function AuditForm({
       </label>
 
       <label className="block">
-        <span className="mb-2.5 block text-lg font-bold">{t.taskLabel}</span>
-        <textarea name="task" required minLength={5} maxLength={1500} rows={5} placeholder={t.taskPlaceholder} className={field} />
+        <span className="mb-2.5 block text-lg font-medium">{t.taskLabel}</span>
+        <textarea ref={taskRef} name="task" required minLength={5} maxLength={1500} rows={5} placeholder={t.taskPlaceholder} className={field} />
       </label>
 
       <fieldset>
-        <legend className="mb-2.5 text-lg font-bold">{t.hoursLabel}</legend>
+        <legend className="mb-2.5 text-lg font-medium">{t.hoursLabel}</legend>
         <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
           {HOUR_OPTIONS.map((h) => (
             <label
               key={h}
-              className="flex min-h-13 cursor-pointer items-center justify-center rounded-xl bg-alu-dark text-lg font-bold tabular-nums transition-colors hover:bg-signal/50 has-checked:bg-signal has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-biro"
+              className="flex min-h-13 cursor-pointer items-center justify-center rounded-xl bg-alu text-lg font-medium tabular-nums ring-1 ring-line transition-colors ring-inset hover:bg-alu-dark has-checked:bg-signal has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-signal"
             >
               <input type="radio" name="hours" value={h} defaultChecked={h === 5} className="sr-only" />
               {h === 20 ? "20+" : h}
@@ -258,18 +269,18 @@ export function AuditForm({
       <button
         type="submit"
         disabled={status === "loading"}
-        className="flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-biro px-3 text-[17px] sm:text-lg font-semibold text-white hover:bg-biro-dark disabled:cursor-wait"
+        className="flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-signal px-3 text-[17px] sm:text-lg font-medium text-white hover:bg-signal-dark disabled:cursor-wait"
       >
         {status === "loading" && (
           <span aria-hidden className="flex gap-1">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className="fill-cell h-4 w-4 rounded-[4px]" style={{ animationDelay: `${i * 0.15}s` }} />
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="pulse-dot h-2 w-2 rounded-full bg-white" style={{ animationDelay: `${i * 0.2}s` }} />
             ))}
           </span>
         )}
         {status === "loading" ? t.loading : t.submit}
       </button>
-      {status === "error" && <p role="alert" className="font-semibold text-red-700">{t.error}</p>}
+      {status === "error" && <p role="alert" className="font-medium text-red-700">{t.error}</p>}
     </form>
   );
 }

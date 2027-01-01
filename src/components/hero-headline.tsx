@@ -24,7 +24,7 @@ export function HeroHeadline({ control, variants }: { control: Copy; variants: R
   return (
     <>
       <H1>{copy.title}</H1>
-      <p className="mt-4 text-balance text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{copy.second}</p>
+      <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">{copy.second}</p>
     </>
   );
 }

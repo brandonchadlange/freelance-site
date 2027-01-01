@@ -1,22 +1,16 @@
 @import "tailwindcss";
 
-/* The look is a weekly planner: biro blue on white paper, and yellow for time you get back. */
+/* Quiet on purpose: white, soft grey and near-black, with green kept for things people can click. */
 @theme inline {
-  --color-alu: #f4f6ff;
-  --color-alu-dark: #dfe5ff;
-  --color-ink: #141a45;
-  --color-graphite: #1d2560;
-  --color-muted: #565d85;
-  --color-line: #d3d9f2;
-  /* Yellow: time back. Use as a fill, never as text on a light ground. */
-  --color-signal: #ffd02e;
-  --color-signal-dark: #f2bd00;
-  /* Biro blue: actions and emphasis. */
-  --color-biro: #2336d0;
-  --color-biro-dark: #1a29a6;
-  /* Coral: busywork. */
-  --color-busy: #ff937c;
-  --font-sans: var(--font-schibsted);
+  --color-alu: #f4f6f4;
+  --color-alu-dark: #e6eae7;
+  --color-ink: #16191c;
+  --color-graphite: #262b2f;
+  --color-muted: #565e64;
+  --color-line: #dde2de;
+  --color-signal: #17614c;
+  --color-signal-dark: #0f4a39;
+  --font-sans: var(--font-geist-sans);
 }
 
 html {
@@ -34,38 +28,31 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-li::marker {
-  font-variant-numeric: normal;
-}
-
-/* A sheet of paper, and its biro-blue counterpart. */
 .panel {
   background: #ffffff;
-  box-shadow: 0 0 0 1px rgb(20 26 69 / 0.1);
+  box-shadow: 0 0 0 1px var(--color-line);
 }
 
 .panel-dark {
-  background: var(--color-biro);
+  background: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-biro);
+  outline: 3px solid var(--color-signal);
   outline-offset: 3px;
 }
 .on-dark :focus-visible,
 .panel-dark :focus-visible {
-  outline-color: var(--color-signal);
+  outline-color: #ffffff;
 }
 
-@keyframes fill-cell {
-  0%, 15% { background: var(--color-alu-dark); }
-  40%, 85% { background: var(--color-signal); }
-  100% { background: var(--color-alu-dark); }
+@keyframes pulse-dot {
+  50% { opacity: 0.25; }
 }
-.fill-cell {
-  animation: fill-cell 1.8s ease-in-out infinite;
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .fill-cell { animation: none; background: var(--color-signal); }
+  .pulse-dot { animation: none; }
   * { transition: none !important; }
 }

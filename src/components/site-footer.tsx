@@ -5,20 +5,19 @@ import { site } from "@/lib/site";
 
 export async function SiteFooter() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
-  const link = "inline-flex min-h-11 items-center hover:text-white hover:underline underline-offset-4";
   return (
-    <footer className="on-dark bg-ink px-4 py-12 text-white/75 sm:px-[5vw]">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-t border-line bg-white px-4 py-10 text-muted sm:px-[5vw]">
+      <div className="mx-auto flex max-w-[1120px] flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xl font-bold tracking-tight text-white">{site.name}</p>
-          <p className="mt-1">{dict.footer.tagline}</p>
+          <p className="font-medium text-ink">{site.name}</p>
+          <p>{dict.footer.tagline}</p>
         </div>
         <nav className="flex flex-wrap gap-x-6">
-          <Link href={localePath(locale, "/services")} className={link}>{dict.nav.services}</Link>
-          <Link href={localePath(locale, "/guides")} className={link}>{dict.nav.guides}</Link>
-          <Link href={localePath(locale, "/about")} className={link}>{dict.nav.about}</Link>
-          <Link href={localePath(locale, "/audit")} className={link}>{dict.nav.audit}</Link>
-          <a href={site.bookingUrl} className={link}>{dict.nav.book}</a>
+          <Link href={localePath(locale, "/services")} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">{dict.nav.services}</Link>
+          <Link href={localePath(locale, "/guides")} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">{dict.nav.guides}</Link>
+          <Link href={localePath(locale, "/about")} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">{dict.nav.about}</Link>
+          <Link href={localePath(locale, "/audit")} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">{dict.nav.audit}</Link>
+          <a href={site.bookingUrl} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">{dict.nav.book}</a>
         </nav>
       </div>
     </footer>
