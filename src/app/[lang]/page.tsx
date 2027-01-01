@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Arrow, Band, ButtonLink, H2 } from "@/components/ui";
 import { AutomationPanel } from "@/components/automation-panel";
 import { HeroHeadline } from "@/components/hero-headline";
+import { pageMetadata } from "@/lib/metadata";
 import { localePath } from "@/lib/paths";
 import { site } from "@/lib/site";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return pageMetadata({ locale, title: dict.meta.title, description: dict.meta.description });
+}
 
 export default async function HomePage() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);

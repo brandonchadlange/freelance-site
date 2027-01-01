@@ -21,7 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: dict.meta.title, template: `%s · ${site.name}` },
     description: dict.meta.description,
-    openGraph: { title: dict.meta.title, description: dict.meta.description, type: "website" },
   };
 }
 

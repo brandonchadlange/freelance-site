@@ -1,11 +1,14 @@
+import { guides } from "./en-guides";
+
 const en = {
   meta: {
-    title: "Brandon Lange · Simple AI automation, built for you",
+    title: "AI automation for small businesses · Brandon Lange",
     description:
-      "Get your hours back. I find the repetitive work eating your week and get AI to do it, for small businesses and individuals. Start with a free AI & Automation Audit.",
+      "I automate repetitive work for small businesses: order emails, customer questions, stock and invoices. Fixed prices from €750. Start with a free AI audit.",
   },
   nav: {
     services: "Services",
+    guides: "Guides",
     about: "About",
     audit: "Free audit",
     book: "Book a call",
@@ -21,7 +24,7 @@ const en = {
     subtitle:
       "Tell me what eats your week. I'll show you what can run itself, then build it for a fixed price. No jargon, no learning curve.",
     primaryCta: "Get your free AI audit",
-    secondaryCta: "Book a free 20-min call",
+    secondaryCta: "Book a free 15-min call",
     trust: [
       "Fixed prices, no surprises",
       "Plain English, no jargon",
@@ -56,7 +59,7 @@ const en = {
       },
       {
         when: "This week",
-        title: "We talk for 20 minutes",
+        title: "We talk for 15 minutes",
         body: "A free call where I show you exactly how I'd build it and what it costs.",
       },
       {
@@ -112,9 +115,12 @@ const en = {
     finalBody: "Free, instant, and no sales pitch until you ask for one.",
   },
   services: {
+    metaTitle: "AI automation services and fixed prices",
+    metaDescription:
+      "AI automation for small businesses at fixed prices: one workflow from €750, a full AI setup with team training from €1,950. Starts with a free 15-minute call.",
     title: "Simple packages, fixed prices",
     subtitle:
-      "Every project starts with a free 20-minute call, so you know exactly what you're getting before you pay anything.",
+      "Every project starts with a free 15-minute call, so you know exactly what you're getting before you pay anything.",
     from: "from",
     perMonth: "/month",
     packages: [
@@ -180,6 +186,9 @@ const en = {
     notSureCta: "Take the free audit first",
   },
   about: {
+    metaTitle: "About Brandon Lange, AI automation freelancer",
+    metaDescription:
+      "I'm Brandon Lange, a freelancer who helps small businesses in ecommerce, retail and logistics hand their repetitive work to AI, explained in plain English.",
     title: "Hi, I'm Brandon.",
     body: [
       "I help small businesses and busy people get their time back by handing the repetitive work to AI and automation.",
@@ -189,6 +198,9 @@ const en = {
     cta: "Start with the free audit",
   },
   audit: {
+    metaTitle: "Free AI audit for your small business",
+    metaDescription:
+      "Answer three quick questions and get 3 concrete ideas for what your business could automate, with the hours each could save. Free, about 2 minutes, no sign-up.",
     title: "Free AI & Automation Audit",
     subtitle:
       "Answer three quick questions and get concrete ideas for what you could automate, instantly.",
@@ -225,9 +237,24 @@ const en = {
     privacy: "No spam. I'll only email you about your plan.",
     bookTitle: "Want this built for you?",
     bookBody:
-      "Book a free 20-minute call. I'll show you exactly how I'd build it and what it would cost.",
+      "Book a free 15-minute call. I'll show you exactly how I'd build it and what it would cost.",
     bookCta: "Book a free call",
     startOver: "Try another task",
+  },
+  guides: {
+    metaTitle: "AI automation guides for small businesses",
+    metaDescription:
+      "Plain-English guides to automating order emails, customer questions, stock and invoices in a small business, what it costs, and where to start with AI.",
+    title: "Guides to automating your small business",
+    subtitle: "How common automations work, what they cost and what can go wrong, in plain English.",
+    read: "Read the guide",
+    back: "← All guides",
+    ctaTitle: "See what you could automate",
+    ctaBody: "Answer three quick questions and get concrete ideas for your business. It's free and takes about 2 minutes.",
+    cta: "Get your free AI audit",
+    pricesCta: "See fixed prices",
+    relatedTitle: "Read next",
+    items: guides,
   },
   footer: {
     tagline: "Simple AI automation, built for you.",

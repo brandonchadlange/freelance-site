@@ -4,7 +4,9 @@ Next.js 16 site that turns visitors into leads with a free, AI-generated **AI & 
 
 ## What's here
 
-- `src/app/[lang]/` – pages (home, services, about, audit). All copy lives in `src/i18n/en.ts`.
+- `src/app/[lang]/` – pages (home, services, guides, about, audit). Copy lives in `src/i18n/en.ts`.
+- `src/i18n/en-guides.ts` – the articles under `/guides`. Add an entry there and its page, the guides index and
+  `sitemap.xml` update themselves.
 - `src/proxy.ts` – redirects `/` and other locale-less paths to `/en`. To add a language, add it to
   `src/i18n/config.ts` and create a matching dictionary next to `en.ts`.
 - `src/app/api/audit` – takes the visitor's answers, asks Claude (via Vercel AI Gateway) for 3 automation ideas, stores the audit.
@@ -24,7 +26,7 @@ npm run dev
 1. Import this repo in Vercel.
 2. Add a Postgres database from the Vercel Marketplace (Neon). The site creates its tables on first use (`db/schema.sql` shows what it creates).
 3. Create a Resend account, verify your domain, and set the email variables.
-4. Create a free Cal.com account with a 20-minute event and set `NEXT_PUBLIC_BOOKING_URL`.
+4. Create a free Cal.com account with a 15-minute event and put its link in `src/lib/site.ts` (or set `NEXT_PUBLIC_BOOKING_URL`).
 5. Create a PostHog project (EU cloud), turn on **cookieless server hash mode** in its settings, and set
    `NEXT_PUBLIC_POSTHOG_KEY`.
 6. Set the rest of the variables from `.env.example` and deploy.

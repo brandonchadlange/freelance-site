@@ -3,11 +3,13 @@ import { Suspense } from "react";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Band } from "@/components/ui";
 import { AuditForm } from "@/components/audit-form";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = await getDictionary();
-  return { title: dict.audit.title, description: dict.audit.subtitle };
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const m = dict.audit;
+  return pageMetadata({ locale, path: "/audit", title: m.metaTitle, description: m.metaDescription });
 }
 
 export default async function AuditPage() {

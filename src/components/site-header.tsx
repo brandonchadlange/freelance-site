@@ -25,6 +25,7 @@ export async function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-1 text-[15px] font-medium">
           <Link href={localePath(locale, "/services")} className={link}>{dict.nav.services}</Link>
+          <Link href={localePath(locale, "/guides")} className={link}>{dict.nav.guides}</Link>
           <Link href={localePath(locale, "/about")} className={link}>{dict.nav.about}</Link>
           <Link
             href={localePath(locale, "/audit")}
