@@ -24,15 +24,9 @@ const en = {
     primaryCta: "Get three ideas for your business",
     ctaNote: "Free, and takes about 2 minutes. You see the first idea in full without giving your email.",
     secondaryCta: "Or book a free 15-minute call",
-    example: {
-      emailLabel: "An order email comes in",
-      email: "Hi, can we get 20 of the oak shelves by Friday? Same address as last time. Thanks, Mia",
-      attachment: "1 PDF attached",
-      rowLabel: "AI adds it to your sheet",
-      row: [["Customer", "Mia"], ["Item", "Oak shelf"], ["Quantity", "20"], ["Needed by", "Friday"]],
-      flag: "If a detail is unclear, a person gets the email to check.",
-      note: "A made-up example of a job I can build",
-    },
+    exampleAlt:
+      "A small smiling machine takes in order emails and prints a tidy order: customer Mia, item oak shelf, quantity 20, needed by Friday.",
+    exampleNote: "A made-up example of a job I can build",
     jobsTitle: "Jobs I can take off your hands",
     jobs: [
       {

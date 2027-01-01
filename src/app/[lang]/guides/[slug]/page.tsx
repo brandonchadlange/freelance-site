@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
-import { Arrow, Band, ButtonLink, H1, H2 } from "@/components/ui";
+import { AuditPanel } from "@/components/audit-panel";
+import { Arrow, ButtonLink, H1, Section, textLink } from "@/components/ui";
+import { guideArt } from "@/lib/art";
 import { pageMetadata } from "@/lib/metadata";
 import { localePath } from "@/lib/paths";
 
@@ -35,68 +38,71 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guides/[s
   const related = t.items.filter((g) => guide.related.includes(g.slug));
   const track = { event: "cta_clicked", location: `guide:${guide.slug}` } as const;
 
+  const art = guideArt[guide.slug];
+
   return (
     <>
-      <Band tone="alu" className="!pt-10 !pb-12 sm:!pt-16" inner="!max-w-[820px]">
-        <Link href={localePath(locale, "/guides")} className="text-sm font-medium text-muted hover:text-ink">
-          {t.back}
-        </Link>
-        <H1 className="mt-4">{guide.title}</H1>
-        <p className="mt-6 text-xl leading-snug text-ink/80">{guide.intro}</p>
-      </Band>
+      <Section className="!pt-7 sm:!pt-12" inner="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16">
+        <div>
+          <Link href={localePath(locale, "/guides")} className={`inline-flex min-h-11 items-center font-medium text-muted ${textLink}`}>
+            {t.back}
+          </Link>
+          <H1 className="mt-3 xl:!text-[64px]">{guide.title}</H1>
+          <p className="mt-6 text-xl leading-normal text-muted">{guide.intro}</p>
+        </div>
+        <div className={`flex items-center overflow-hidden rounded-[30px] sm:max-lg:max-w-md ${art.tone}`}>
+          <Image src={art.src} alt="" preload sizes="(min-width: 1024px) 520px, 92vw" className="w-full" />
+        </div>
+      </Section>
 
-      <Band tone="white" inner="!max-w-[820px]">
-        <article className="space-y-14">
+      <Section inner="!max-w-[760px]">
+        <article className="space-y-13">
           {guide.sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="text-3xl font-medium leading-tight tracking-tight">{s.heading}</h2>
+              <h2 className="text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] sm:text-4xl">{s.heading}</h2>
               {s.body?.map((p) => (
-                <p key={p} className="mt-4 text-lg text-ink/80">{p}</p>
+                <p key={p} className="mt-4 text-lg leading-relaxed text-muted">{p}</p>
               ))}
               {s.list && (
-                <ul className="mt-5 space-y-3 text-lg text-ink/80">
+                <ul className="mt-5 space-y-3.5 text-lg leading-relaxed text-muted">
                   {s.list.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="mt-[11px] h-1.5 w-1.5 flex-none rounded-full bg-signal" aria-hidden />
+                    <li key={item} className="flex gap-3.5">
+                      <span className="mt-[11px] h-2 w-2 flex-none rounded-full bg-orange" aria-hidden />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               )}
-              {s.after && <p className="mt-5 text-lg text-ink/80">{s.after}</p>}
+              {s.after && <p className="mt-5 text-lg leading-relaxed text-muted">{s.after}</p>}
             </section>
           ))}
         </article>
-      </Band>
+      </Section>
 
-      <Band tone="ink" inner="!max-w-[820px]">
-        <H2>{t.ctaTitle}</H2>
-        <p className="mt-4 text-lg text-white/80">{t.ctaBody}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={localePath(locale, "/audit")} variant="signal" track={track}>
-            {t.cta} <Arrow />
-          </ButtonLink>
-          <ButtonLink href={localePath(locale, "/services")} variant="ghost-light" track={track}>
-            {t.pricesCta}
-          </ButtonLink>
-        </div>
-      </Band>
+      <AuditPanel title={t.ctaTitle} body={t.ctaBody}>
+        <ButtonLink href={localePath(locale, "/audit")} variant="dark" track={track}>
+          {t.cta} <Arrow />
+        </ButtonLink>
+        <ButtonLink href={localePath(locale, "/services")} variant="light" track={track}>
+          {t.pricesCta}
+        </ButtonLink>
+      </AuditPanel>
 
-      <Band tone="alu" inner="!max-w-[820px]">
-        <h2 className="text-2xl font-medium tracking-tight">{t.relatedTitle}</h2>
-        <ul className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+      <Section inner="!max-w-[760px]">
+        <h2 className="text-[30px] font-semibold tracking-[-0.03em]">{t.relatedTitle}</h2>
+        <ul className="mt-5 divide-y-[1.5px] divide-line border-y-[1.5px] border-line">
           {related.map((g) => (
             <li key={g.slug}>
               <Link
                 href={localePath(locale, `/guides/${g.slug}`)}
-                className="flex items-center justify-between gap-6 py-5 text-lg font-medium hover:text-ink/70"
+                className="flex items-center justify-between gap-6 py-5 text-lg leading-snug font-semibold hover:text-muted"
               >
                 {g.title} <span className="flex-none"><Arrow /></span>
               </Link>
             </li>
           ))}
         </ul>
-      </Band>
+      </Section>
     </>
   );
 }

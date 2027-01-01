@@ -11,25 +11,26 @@ export async function SiteHeader() {
     { href: localePath(locale, "/guides"), label: dict.nav.guides },
     { href: localePath(locale, "/about"), label: dict.nav.about },
   ];
+  const audit = { href: localePath(locale, "/audit"), label: dict.nav.audit };
+  const pill = "min-h-11 items-center rounded-full border-[1.5px] border-ink/30 px-5 font-semibold whitespace-nowrap hover:border-ink";
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-white px-4 sm:px-[5vw]">
-      <div className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-3 py-3">
-        <Link href={localePath(locale)} className="text-lg font-semibold tracking-tight whitespace-nowrap">
+    <header className="sticky top-0 z-20 bg-white/95 px-5 backdrop-blur sm:px-[4.4vw]">
+      <div className="mx-auto flex w-full max-w-[1312px] items-center justify-between gap-3 py-3.5 sm:py-5">
+        <Link href={localePath(locale)} className="text-xl font-semibold tracking-tight whitespace-nowrap">
           {site.name}
         </Link>
-        <nav className="flex items-center gap-1">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="hidden min-h-11 items-center rounded-xl px-3.5 hover:bg-alu sm:inline-flex">
-              {l.label}
+        <nav>
+          <div className="hidden items-center gap-1 sm:flex">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center rounded-full px-4 font-medium hover:bg-cream">
+                {l.label}
+              </Link>
+            ))}
+            <Link href={audit.href} className={`ml-3 inline-flex ${pill}`}>
+              {audit.label}
             </Link>
-          ))}
-          <MobileMenu label={dict.nav.menu} links={links} />
-          <Link
-            href={localePath(locale, "/audit")}
-            className="inline-flex min-h-11 items-center rounded-xl px-3.5 font-medium whitespace-nowrap ring-1 ring-ink/25 hover:bg-alu sm:ml-2 sm:px-4"
-          >
-            {dict.nav.audit}
-          </Link>
+          </div>
+          <MobileMenu label={dict.nav.menu} links={[...links, audit]} className={`flex ${pill}`} />
         </nav>
       </div>
     </header>

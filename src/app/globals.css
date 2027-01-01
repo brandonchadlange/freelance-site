@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
-/* Quiet on purpose: white, soft grey and near-black, with green kept for things people can click. */
+/* White page, near-black type and cream surfaces. Orange marks the next step; coal is for contrast panels. */
 @theme inline {
-  --color-alu: #f4f6f4;
-  --color-alu-dark: #e6eae7;
-  --color-ink: #16191c;
-  --color-graphite: #262b2f;
-  --color-muted: #565e64;
-  --color-line: #dde2de;
-  --color-signal: #17614c;
-  --color-signal-dark: #0f4a39;
-  --font-sans: var(--font-geist-sans);
+  --color-ink: #17181b;
+  --color-coal: #23262b;
+  --color-coal-soft: #2d3138;
+  --color-muted: #4a4d53;
+  --color-cream: #f3ede3;
+  --color-cream-dark: #e8dfd0;
+  --color-line: #dcdad5;
+  --color-orange: #ff6a45;
+  --color-orange-dark: #f55a33;
+  --color-orange-soft: #ff8152;
+  --color-orange-panel: #ff7a4d;
+  --font-sans: var(--font-instrument-sans);
 }
 
 html {
   color-scheme: light;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 92px;
 }
 
 body {
@@ -27,22 +30,15 @@ body {
 h1, h2, h3 {
   text-wrap: balance;
 }
-
-.panel {
-  background: #ffffff;
-  box-shadow: 0 0 0 1px var(--color-line);
-}
-
-.panel-dark {
-  background: var(--color-ink);
+p, li, dd {
+  text-wrap: pretty;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-signal);
+  outline: 3px solid var(--color-ink);
   outline-offset: 3px;
 }
-.on-dark :focus-visible,
-.panel-dark :focus-visible {
+.on-dark :focus-visible {
   outline-color: #ffffff;
 }
 
@@ -52,7 +48,45 @@ h1, h2, h3 {
 .pulse-dot {
   animation: pulse-dot 1.2s ease-in-out infinite;
 }
+
+/* The hero machine: envelopes float, one drops into the slot, and the face blinks. */
+@keyframes machine-float {
+  50% { transform: translateY(-2.2%) rotate(1.5deg); }
+}
+@keyframes machine-drop {
+  0%, 46% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(13%); opacity: 1; }
+  60.1%, 66% { transform: translateY(-24%); opacity: 0; }
+  72% { opacity: 1; }
+  82% { transform: translateY(1.2%); }
+  88%, 100% { transform: translateY(0); }
+}
+@keyframes machine-blink {
+  0%, 95.9% { opacity: 0; }
+  96%, 99% { opacity: 1; }
+  99.1%, 100% { opacity: 0; }
+}
+.machine-float {
+  animation: machine-float 5s ease-in-out infinite;
+}
+.machine-drop {
+  animation: machine-drop 7s ease-in-out infinite;
+}
+.machine-blink {
+  opacity: 0;
+  animation: machine-blink 4.5s linear infinite;
+}
+
+/* Objects lift a little when their card is pointed at. */
+.lift img {
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@media (hover: hover) {
+  .lift:hover img { transform: translateY(-3%) rotate(-1.5deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pulse-dot { animation: none; }
+  .pulse-dot, .machine-float, .machine-drop, .machine-blink { animation: none; }
   * { transition: none !important; }
+  .lift:hover img { transform: none; }
 }

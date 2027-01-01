@@ -6,10 +6,10 @@ import { site } from "@/lib/site";
 export async function SiteFooter() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
-    <footer className="border-t border-line bg-white px-4 py-10 text-muted sm:px-[5vw]">
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="bg-white px-5 pt-14 pb-10 text-muted sm:px-[4.4vw] sm:pb-12">
+      <div className="mx-auto flex max-w-[1312px] flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-medium text-ink">{site.name}</p>
+          <p className="font-semibold text-ink">{site.name}</p>
           <p>{dict.footer.tagline}</p>
         </div>
         <nav className="flex flex-wrap gap-x-6">
